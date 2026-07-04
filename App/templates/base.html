@@ -13,6 +13,48 @@
     <title>School App</title>
 </head>
 
+<div
+        class="fixed top-5 right-5 z-50 space-y-3"
+        id="toast-container"
+>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+
+    <div
+            class="toast transform transition-all duration-500 opacity-100 translate-x-0 px-5 py-3 rounded-lg shadow-lg text-white min-w-[300px]
+
+                {% if category == 'success' %}
+                    bg-green-600
+                {% elif category == 'error' %}
+                    bg-red-600
+                {% elif category == 'warning' %}
+                    bg-yellow-500 text-black
+                {% else %}
+                    bg-blue-600
+                {% endif %}
+            ">
+
+        <div class="flex justify-between items-center">
+
+            <span>{{ message }}</span>
+
+            <button
+                    class="ml-4 font-bold"
+                    onclick="closeToast(this)"
+            >
+                ✕
+            </button>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+</div>
+
 <body class="bg-[#05010A] text-white">
 
 <!-- Top Bar -->
@@ -25,6 +67,48 @@
     </a>
 
 </div>
+<script>
+
+    document.addEventListener("DOMContentLoaded", () => {
+
+        const toasts = document.querySelectorAll(".toast");
+
+        toasts.forEach((toast) => {
+
+            setTimeout(() => {
+
+                toast.classList.add("opacity-0");
+                toast.classList.add("translate-x-10");
+
+                setTimeout(() => {
+
+                    toast.remove();
+
+                }, 500);
+
+            }, 3000);
+
+        });
+
+    });
+
+
+    function closeToast(button){
+
+        const toast = button.closest(".toast");
+
+        toast.classList.add("opacity-0");
+        toast.classList.add("translate-x-10");
+
+        setTimeout(() => {
+
+            toast.remove();
+
+        },500);
+
+    }
+
+</script>
 
 <!-- Page Content -->
 <div class="p-6">

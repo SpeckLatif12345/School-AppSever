@@ -303,53 +303,71 @@ def upload_json_reports():
     file = request.files["json_file"]
 
     if not file:
-        flash("Please select a JSON file.", "danger")
+        flash("Please select a JSON file.", "error")
         return redirect(url_for("admin.reports_home"))
 
     if not file.filename.endswith(".json"):
-        flash("Only JSON files are allowed.", "danger")
+        flash("Only JSON files are allowed.", "error")
         return redirect(url_for("admin.reports_home"))
 
     data = json.load(file)
+    students = data["students"]
+    flash("JSON file Successfully Imported.", "success")
 
     return render_template(
         "reports/json/select_students.html",
 
         class_name=data["class"],
-        students=data["students"],
+        students=students,
         json_data=data
+
     )
 
 
 @admin_bp.route("/reports/print_selected_json_reports", methods=["POST"])
 def print_selected_json_reports():
     try:
+
+        student_ids = request.form.getlist("student_ids")
+        print(student_ids)
         data = json.loads(request.form["json_data"])
-        print(data)
+
 
     except Exception as e:
-        flash(f"Invalid JSON file: {e}", "danger")
+        flash(f"An error occured , please contact Admin : {e}", "error")
+        print(e)
         return redirect(url_for("admin.reports_home"))
 
     class_name = data.get("class")
     students = data.get("students", [])
+    totalAttendance = data.get("totalAttendance", 0)
 
-    if not students:
-        flash("No students found in JSON.", "warning")
+    selected_students = [
+        s for s in students
+        if str(s["id"]) in student_ids
+    ]
+
+    if not selected_students:
+        flash("No students found .", "error")
         return redirect(url_for("admin.reports_home"))
 
     new_students = []
 
-    for student in students:
+    for student in selected_students:
         new_student = {
             "id": student["id"],
             "name": student["name"],
-            "subjects": {}
+            "subjects": {},
+            "promoted_to": student.get("promoted_to", ""),
+            "attendance": student.get("attendance", ""),
+            "behaviour": student.get("behaviour", {}),
+            "class_teacher_remarks": student.get("class_teacher_remarks", "")
+
         }
         # .items() convert dictionary into  key and value , key:subject_name , value: {}
         for subject_name, subject in student["subjects"].items():
             classPercent = round(subject.get("classPercent", 0))
-            examPercent= round(subject.get("examPercent", 0))
+            examPercent = round(subject.get("examPercent", 0))
 
             total = round(classPercent + examPercent)
             # Determine letter grade
@@ -396,6 +414,6 @@ def print_selected_json_reports():
 
         class_name=class_name,
         students=new_students,
-        settings=get_settings_from_db(),behaviour=get_behaviour_from_db()
+        settings=get_settings_from_db(), behaviour=get_behaviour_from_db(),
+        totalAttendance = totalAttendance,
     )
-

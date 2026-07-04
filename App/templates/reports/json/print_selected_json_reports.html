@@ -120,7 +120,8 @@
 
         th, td {
           border: 1px solid black;
-          padding: 4px;
+          vertical-align: middle;
+          padding: 6px;
           text-align: center;
           word-break: break-word;
           overflow-wrap: break-word;
@@ -130,6 +131,7 @@
       white-space: nowrap;
         overflow: visible;
       text-overflow: clip;
+      text-transform: uppercase;
     }
 
     tbody tr:last-child td {
@@ -144,6 +146,18 @@
       width: 25%;
     }
 
+   th:nth-child(2),
+  td:nth-child(2){
+  width: 10% ;}
+
+  th:nth-child(3),
+  td:nth-child(3){
+  width: 10% ;}
+
+   th:nth-child(4),
+  td:nth-child(4){
+  width: 10% ;}
+
 
     th:nth-child(5),
     td:nth-child(5) {
@@ -154,6 +168,9 @@
     td:nth-child(6) {
       width: 20%;
     }
+
+
+
 
 
 
@@ -175,6 +192,7 @@
     text-align:left;
     font-size:12px;
     font-weight:600;
+    text-transform: uppercase;
 }
 
 .student-info .center{
@@ -286,7 +304,7 @@
                     TERM : {{ settings.term }}
                 </div>
 
-                <div class="right">
+                <div class="right ">
                     {{ class_name }}
                 </div>
             </div>
@@ -303,12 +321,13 @@
                     <thead>
                     <tr>
                         <th>SUBJECTS</th>
-                        <th>CLASS SCORE 50%</th>
-                        <th>EXAMS SCORE 50%</th>
+                        <th>CLASS SCORE<br>50%</th>
+                        <th>EXAMS SCORE<br>50%</th>
                         <th>TOTAL</th>
                         <th>GRADE</th>
                         <th>REMARKS</th>
                     </tr>
+
                     </thead>
 
                     <tbody>
@@ -338,17 +357,25 @@
 
             </div>
 
-            <div class="flex justify-between mt-2 py-1 flex-wrap gap-2">
-                <p class="text-sm font-semibold">Attendance : .........</p>
-                <p class="text-sm font-semibold">out of : ........</p>
-                <p class="text-sm font-semibold">Promoted to : ............</p>
+            <div class="flex justify-between mt-2 py-1 flex-wrap gap-2 uppercase">
+                <p class="text-sm font-semibold">Attendance : {{ student.attendance if student.attendance else
+                    "................." }}</p>
+                <p class="text-sm font-semibold">out of : {{ totalAttendance if totalAttendance else "................." }}</p>
+                <p class="text-sm font-semibold">Promoted to : {{ student.promoted_to if student.promoted_to else
+                    "................." }}</p>
             </div>
 
-            <div class="mt-2">
-                <p class="text-sm font-semibold">Conduct : {{behaviour.conduct}}</p>
-                <p class="text-sm font-semibold">Attitude : {{behaviour.attitude}}</p>
-                <p class="text-sm font-semibold">Interest : {{behaviour.interest}}</p>
-                <p class="text-sm font-semibold">Class Teacher's Remarks : {{behaviour.class_teacher_remarks}}</p>
+            <div class="mt-2 uppercase text-sm font-semibold">
+                <p class="text-sm font-semibold">Conduct : {{ (student.behaviour or {}).get('conduct',
+                    behaviour.conduct) }} </p>
+                <p class="text-sm font-semibold">Attitude : {{ (student.behaviour or {}).get('attitude',
+                    behaviour.attitude) }}
+                </p>
+                <p class="text-sm font-semibold">Interest : {{ (student.behaviour or {}).get('interest',
+                    behaviour.interest) }}</p>
+                <p class="text-sm font-semibold">Class Teacher's Remarks : {{ (student.behaviour or
+                    {}).get('class_teacher_remarks',
+                    behaviour.class_teacher_remarks) }}</p>
                 <p class="text-sm font-semibold">Head Teacher's Remarks : {{behaviour.head_teacher_remarks}}</p>
             </div>
 
