@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class=" flex items-center justify-center">
+
+  <div class="w-full max-w-4xl">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl font-bold text-center w-full">
+        {{ class_.name }} - Students
+      </h2>
+    </div>
+
+    {% if students %}
+
+    <div class="space-y-4">
+
+      {% for s in students %}
+      <div class="student-row text-center">
+
+        <p class="font-medium">
+          {{ s.first_name }} {{ s.last_name }}
+        </p>
+
+      </div>
+      {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="text-center mt-10 text-gray-400">
+      <p>No students in this class</p>
+    </div>
+
+    {% endif %}
+
+  </div>
+
+</div>
+
+<style>
+.student-row {
+  @apply bg-[#0C0712] p-4 rounded-lg
+         hover:bg-[#1a1225]
+         transition;
+}
+</style>
+
+{% endblock %}

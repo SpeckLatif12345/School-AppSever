@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>School Report Card</title>
+
+  <style>
+    @page {
+      size: A4;
+      margin: 8mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Times New Roman", serif;
+      font-style: italic;
+      background: white;
+      color: black;
+    }
+
+    .container {
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 10px;
+    }
+
+    .report-sheet {
+      width: 100%;
+      min-height: 277mm;
+      border: 7px solid black;
+      padding: 18px;
+      background: white;
+      overflow: hidden;
+    }
+
+    .text-center { text-align: center; }
+    .flex { display: flex; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .items-center { align-items: center; }
+    .flex-wrap { flex-wrap: wrap; }
+    .gap-2 { gap: 8px; }
+    .gap-4 { gap: 16px; }
+
+    .mt-2 { margin-top: 8px; }
+    .py-1 { padding-top: 4px; padding-bottom: 4px; }
+    .pb-2 { padding-bottom: 8px; }
+
+    .text-sm { font-size: 12px; }
+    .text-lg { font-size: 14px; }
+    .text-xl { font-size: 16px; }
+
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+
+    .uppercase { text-transform: uppercase; }
+
+    img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    th, td {
+      border: 1px solid black;
+      padding: 4px;
+      text-align: center;
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+     td {
+  white-space: nowrap;
+    overflow: visible;
+  text-overflow: clip;
+}
+
+tbody tr:last-child td {
+  white-space: nowrap;
+}
+
+
+
+
+th:nth-child(1),
+td:nth-child(1) {
+  width: 25%;
+}
+
+
+th:nth-child(5),
+td:nth-child(5) {
+  width: 10%;
+}
+
+th:nth-child(6),
+td:nth-child(6) {
+  width: 20%;
+}
+
+
+
+
+
+    .print-hidden {
+      display: block;
+    }
+
+    @media print {
+      .print-hidden {
+        display: none !important;
+      }
+
+      body {
+        background: white;
+      }
+
+      .container {
+        padding: 0;
+      }
+
+      .report-sheet {
+        margin: 0;
+        padding: 10px;
+
+      }
+    }
+
+    .interpretation {
+      width: 260px;
+      border: 1px solid black;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      font-size: 11px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="print-hidden" style="text-align:right; margin-bottom:10px;">
+    <button onclick="window.print()" style="padding:8px 16px; background:#2563eb; color:white; border:none; border-radius:6px;">
+      Print Preview
+    </button>
+  </div>
+
+  <div class="report-sheet">
+
+    <div class="text-center pb-2">
+      <h1 class="text-2xl font-bold uppercase">Chrispal International School</h1>
+    </div>
+
+    <div class="flex justify-between items-center mt-2 gap-2">
+
+      <img
+        src="{{ url_for('static', filename=settings.logo_path) }}"
+        alt="School Logo"
+        class="w-16 h-16 object-contain flex-shrink-0"
+      >
+
+      <div class="text-center" style="flex:1;">
+        <p class="text-sm font-semibold">KNOWLEDGE IS POWER</p>
+        <p class="text-sm font-semibold">P. O. BOX CO P.M.B.246, TEMA</p>
+        <p class="text-sm font-semibold">Email: chrispal2016@gmail.com</p>
+        <p class="text-sm font-semibold">LOCATION: ADJEI-KOJO</p>
+      </div>
+
+     <img
+        src="{{ url_for('static', filename=settings.logo_path) }}"
+        alt="School Logo"
+        class="w-16 h-16 object-contain flex-shrink-0"
+      >
+
+    </div>
+
+    <div class="text-center mt-2">
+      <h2 class="text-lg font-bold uppercase">PUPIL’S TERMINAL REPORT</h2>
+    </div>
+
+    <div class="flex justify-between mt-2 py-1 flex-wrap gap-2">
+      <p class="text-sm font-semibold">NAME : ..........</p>
+      <p class="text-sm font-semibold">TERM : ........</p>
+      <p class="text-sm font-semibold">FORM : ...........</p>
+    </div>
+
+    <div class="flex justify-between mt-2 py-1 flex-wrap gap-2">
+      <p class="text-sm font-semibold">NUMBER ON ROLL : ...........</p>
+      <p class="text-sm font-semibold">VACATION DATE : ............</p>
+      <p class="text-sm font-semibold">NEXT TERM BEGINS : ............</p>
+    </div>
+
+    <div class="mt-2 text-sm font-semibold">
+
+      <table>
+        <thead>
+          <tr>
+            <th>SUBJECTS</th>
+            <th>CLASS SCORE 50%</th>
+            <th>EXAMS SCORE 50%</th>
+            <th>TOTAL</th>
+            <th>GRADE</th>
+            <th>REMARKS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>MATHEMATICS</td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <td>ENGLISH LANGUAGE</td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <td>INTEGRATED SCIENCE</td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <td>SOCIAL STUDIES</td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <td>CREATIVE ARTS</td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+         <tr>
+            <td>CAREER TECHNOLOGY</td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+         <tr>
+            <td>COMPUTING</td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+         <tr>
+            <td>FRENCH</td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+        <tr>
+            <td>TWI</td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+    <div class="flex justify-between mt-2 py-1 flex-wrap gap-2">
+      <p class="text-sm font-semibold">Attendance : .........</p>
+      <p class="text-sm font-semibold">out of : ........</p>
+      <p class="text-sm font-semibold">Promoted to : ............</p>
+    </div>
+
+    <div class="mt-2">
+      <p class="text-sm font-semibold">Conduct : ............</p>
+      <p class="text-sm font-semibold">Attitude : ............</p>
+      <p class="text-sm font-semibold">Interest : ..........</p>
+      <p class="text-sm font-semibold">Class Teacher's Remarks : .........</p>
+      <p class="text-sm font-semibold">Head Teacher's Remarks : ............</p>
+    </div>
+
+    <div class="flex justify-end mt-2   gap-4">
+
+      <p class="text-sm font-semibold ">Head Teacher's Signature : ........................</p>
+    </div>
+
+    <div class="flex justify-end mt-2">
+
+      <div class="interpretation">
+
+        <div class="uppercase">Report Interpretations</div>
+
+        <div class="grid-3">
+          <div>
+            <p>A</p><p>B</p><p>C</p><p>D</p><p>E</p><p>F</p>
+          </div>
+
+          <div>
+            <p>100-80</p><p>79-70</p><p>69-60</p><p>59-55</p><p>54-50</p><p>49-40</p>
+          </div>
+
+          <div>
+            <p>EXCELLENT</p><p>VERY GOOD</p><p>GOOD</p><p>CREDIT</p><p>PASS</p><p>WEAK</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

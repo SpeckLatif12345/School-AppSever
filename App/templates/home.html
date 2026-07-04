@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="flex flex-col items-center mt-10">
+
+  <h1 class="text-3xl mb-10 font-bold">
+    School Admin System
+  </h1>
+
+  <div class="grid grid-cols-2 gap-6">
+
+
+
+    <a href="/admin/classes" class="card group">
+      <i class="material-icons icon">class</i>
+      <p>Classes</p>
+    </a>
+
+    <a href="/admin/students" class="card group">
+      <i class="material-icons icon">groups</i>
+      <p>Students</p>
+    </a>
+
+    <a href="/admin/grades" class="card group">
+      <i class="material-icons icon">grading</i>
+      <p>Grades</p>
+    </a>
+
+
+    <a href="/admin/reports" class="card group">
+      <i class="material-icons icon">print</i>
+      <p>Reports</p>
+    </a>
+
+
+  <!-- NEW SETTINGS -->
+  <a href="/admin/settings" class="card group">
+    <i class="material-icons icon">settings</i>
+    <p>Settings</p>
+  </a>
+
+  </div>
+
+</div>
+
+<style>
+.card {
+  @apply flex flex-col items-center justify-center
+         bg-[#0C0712] p-6 rounded-xl
+         text-[#2a15e0cc]
+         transition-all duration-300
+         cursor-pointer;
+}
+
+/* Hover effect */
+.card:hover {
+  transform: translateY(-6px) scale(1.05);
+  background: #1a1225;
+  box-shadow: 0 10px 25px rgba(42, 21, 224, 0.3);
+  color: white;
+}
+
+/* Icon styling */
+.icon {
+  @apply text-4xl mb-2 transition-all duration-300;
+}
+
+/* Icon animation on hover */
+.card:hover .icon {
+  transform: scale(1.2) rotate(5deg);
+}
+</style>
+
+{% endblock %}

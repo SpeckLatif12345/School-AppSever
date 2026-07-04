@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-5xl mx-auto py-6">
+
+    <!-- Header -->
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-white">
+            School Configuration
+        </h1>
+
+        <p class="text-slate-400 mt-2">
+            Configure school information, logo and academic details.
+        </p>
+    </div>
+
+    <form method="POST"
+          enctype="multipart/form-data"
+          class="space-y-8">
+
+        {{ form.hidden_tag() }}
+
+        <!-- LOGO SECTION -->
+        <div class="section-card">
+
+            <h2 class="section-title">
+                School Logo
+            </h2>
+
+            <div class="flex flex-col md:flex-row gap-8 items-start">
+
+                <!-- Preview -->
+                <div>
+
+                    {% if settings and settings.logo_path %}
+                        <img
+                            src="{{ url_for('static', filename=settings.logo_path) }}"
+                            class="w-40 h-40 object-contain bg-white rounded-2xl border border-slate-700 p-3"
+                        >
+                    {% else %}
+                        <img
+                            id="logo-preview"
+                            src=""
+                            class="hidden w-40 h-40 object-contain bg-white rounded-2xl border border-slate-700 p-3"
+                        >
+
+                        <div
+                            id="logo-placeholder"
+                            class="w-40 h-40 rounded-2xl border-2 border-dashed border-slate-600 flex items-center justify-center text-slate-500">
+                            No Logo Selected
+                        </div>
+                    {% endif %}
+
+                </div>
+
+                <!-- Upload -->
+                <div class="flex-1">
+
+                    <label class="label">
+                        Upload School Logo
+                    </label>
+
+                    {{ form.logo(
+                        class="block w-full text-sm text-gray-300
+                               file:mr-4
+                               file:py-2
+                               file:px-4
+                               file:rounded-lg
+                               file:border-0
+                               file:bg-indigo-600
+                               file:text-white
+                               hover:file:bg-indigo-700"
+                    ) }}
+
+                    <p class="text-slate-400 text-sm mt-3">
+                        Recommended size: 300 × 300 pixels
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SCHOOL INFORMATION -->
+        <div class="section-card">
+
+            <h2 class="section-title">
+                School Information
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-6">
+
+                <div>
+                    <label class="label">School Name</label>
+                    {{ form.school_name(class="input") }}
+                </div>
+
+                <div>
+                    <label class="label">Motto</label>
+                    {{ form.motto(class="input") }}
+                </div>
+
+                <div>
+                    <label class="label">Email Address</label>
+                    {{ form.email(class="input") }}
+                </div>
+
+                <div>
+                    <label class="label">Location</label>
+                    {{ form.location(class="input") }}
+                </div>
+
+                <div class="md:col-span-2">
+                    <label class="label">School Address</label>
+                    {{ form.address(class="input") }}
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ACADEMIC INFORMATION -->
+        <div class="section-card">
+
+            <h2 class="section-title">
+                Academic Information
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-6">
+
+                <div>
+                    <label class="label">Current Term</label>
+                    {{ form.term(class="input") }}
+                </div>
+
+                <div>
+                    <label class="label">Academic Year</label>
+                    {{ form.academic_year(class="input") }}
+                </div>
+
+                <div>
+                    <label class="label">Vacation Date</label>
+                    {{ form.vacation_date(class="input", type="date") }}
+                </div>
+
+                <div>
+                    <label class="label">Next Term Begins</label>
+                    {{ form.next_term_date(class="input", type="date") }}
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SAVE BUTTON -->
+        <div class="flex justify-end">
+
+            {{ form.submit(
+                class="bg-green-600
+                       hover:bg-green-700
+                       px-8 py-3
+                       rounded-xl
+                       text-white
+                       font-semibold
+                       transition"
+            ) }}
+
+        </div>
+
+    </form>
+
+</div>
+
+<style>
+
+.section-card{
+    background:#0C0712;
+    border:1px solid #1e293b;
+    border-radius:20px;
+    padding:24px;
+}
+
+.section-title{
+    font-size:1.25rem;
+    font-weight:600;
+    color:white;
+    margin-bottom:1.5rem;
+}
+
+.label{
+    display:block;
+    margin-bottom:8px;
+    color:#cbd5e1;
+    font-weight:500;
+}
+
+.input{
+    width:100%;
+    padding:12px 16px;
+    border-radius:12px;
+    background:#1e293b;
+    border:1px solid #475569;
+    color:white;
+    outline:none;
+    transition:all .2s;
+}
+
+.input:focus{
+    border-color:#6366f1;
+    box-shadow:0 0 0 2px rgba(99,102,241,.3);
+}
+
+.input::placeholder{
+    color:#94a3b8;
+}
+
+</style>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const fileInput = document.querySelector('input[type="file"]');
+    const preview = document.getElementById("logo-preview");
+    const placeholder = document.getElementById("logo-placeholder");
+
+    if (!fileInput) return;
+
+    fileInput.addEventListener("change", function() {
+
+        const file = this.files[0];
+
+        if (!file) return;
+
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+
+            preview.src = e.target.result;
+            preview.classList.remove("hidden");
+
+            if (placeholder) {
+                placeholder.style.display = "none";
+            }
+        };
+
+        reader.readAsDataURL(file);
+    });
+
+});
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto py-6">
+
+    <!-- Header -->
+    <div class="mb-10">
+        <h1 class="text-4xl font-bold text-white">
+            Report Center
+        </h1>
+
+        <p class="text-gray-400 mt-2 text-lg">
+            Preview templates, print reports, and upload student data using JSON.
+        </p>
+    </div>
+
+    <!-- Report Actions -->
+    <h2 class="section-title">
+        Report Generation
+    </h2>
+
+    <div class="grid lg:grid-cols-3 md:grid-cols-2 gap-6 mb-12">
+
+        <!-- Preview -->
+        <a href="{{ url_for('admin.preview_report') }}" class="card">
+
+            <div class="icon-wrapper bg-indigo-500/10">
+                <i class="material-icons text-5xl">
+                    preview
+                </i>
+            </div>
+
+            <h3 class="card-title">
+                Preview Report
+            </h3>
+
+            <p class="card-description">
+                View the report card exactly as students will receive it before printing.
+            </p>
+
+        </a>
+
+        <!-- Print -->
+        <a href="{{ url_for('admin.print_reports') }}" class="card">
+
+            <div class="icon-wrapper bg-green-500/10">
+                <i class="material-icons text-5xl">
+                    print
+                </i>
+            </div>
+
+            <h3 class="card-title">
+                Print Reports
+            </h3>
+
+            <p class="card-description">
+                Select students from the database and generate printable report cards.
+            </p>
+
+        </a>
+
+    <div class="card upload-card" id="uploadCard">
+
+    <form id="uploadForm"
+          action="{{ url_for('admin.upload_json_reports') }}"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <input
+            type="file"
+            id="jsonFile"
+            name="json_file"
+            accept=".json,application/json"
+            hidden>
+
+    </form>
+
+    <div class="icon-wrapper">
+        <i class="material-icons text-5xl">
+            upload_file
+        </i>
+    </div>
+
+    <h3 class="card-title">
+        Upload JSON & Print
+    </h3>
+
+    <p class="card-description">
+        Drag & drop a JSON file here or click anywhere on this card to choose one.
+    </p>
+
+    <div class="mt-5">
+
+        <span id="fileName"
+              class="text-sm text-gray-400">
+            No file selected
+        </span>
+
+    </div>
+
+</div>
+
+    </div>
+
+
+
+
+
+
+
+        </a>
+
+
+
+    </div>
+
+</div>
+
+<style>
+
+.section-title{
+    color:#ffffff;
+    font-size:1.25rem;
+    font-weight:700;
+    margin-bottom:1rem;
+}
+
+.card{
+    display:block;
+    background:#0C0712;
+    border:1px solid #1e293b;
+    border-radius:20px;
+    padding:30px;
+    text-decoration:none;
+    transition:all .25s ease;
+    height:100%;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    border-color:#6366f1;
+    box-shadow:0 15px 35px rgba(99,102,241,.15);
+}
+
+.icon-wrapper{
+    width:72px;
+    height:72px;
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#818cf8;
+    margin-bottom:24px;
+}
+
+.card-title{
+    color:#ffffff;
+    font-size:1.25rem;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.card-description{
+    color:#94a3b8;
+    line-height:1.7;
+    font-size:.95rem;
+}
+
+    .upload-card{
+    cursor:pointer;
+    position:relative;
+    user-select:none;
+}
+
+.upload-card.dragover{
+    border:2px dashed #6366f1;
+    background:#111827;
+    transform:scale(1.02);
+}
+
+.upload-card.dragover .icon-wrapper{
+    color:#818cf8;
+}
+
+</style>
+<script>
+    const card = document.getElementById("uploadCard");
+const input = document.getElementById("jsonFile");
+const form = document.getElementById("uploadForm");
+const fileName = document.getElementById("fileName");
+
+// Click card
+card.addEventListener("click", () => {
+    input.click();
+});
+
+// File picker
+input.addEventListener("change", () => {
+
+    if (!input.files.length) return;
+
+    fileName.textContent = input.files[0].name;
+
+    // Upload immediately
+    form.submit();
+
+});
+
+// Drag over
+card.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    card.classList.add("dragover");
+});
+
+// Leave
+card.addEventListener("dragleave", () => {
+    card.classList.remove("dragover");
+});
+
+// Drop
+card.addEventListener("drop", (e) => {
+
+    e.preventDefault();
+
+    card.classList.remove("dragover");
+
+    const files = e.dataTransfer.files;
+
+    if (!files.length) return;
+
+    input.files = files;
+
+    fileName.textContent = files[0].name;
+
+    // Upload immediately
+    form.submit();
+
+});
+</script>
+
+{% endblock %}

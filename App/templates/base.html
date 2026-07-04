@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <!-- <script src="https://cdn.tailwindcss.com"></script>-->
+    <link href="{{ url_for('static', filename='css/tailwind.css') }}" rel="stylesheet">
+
+    <!-- Material Icons -->
+    <link href="{{ url_for('static', filename='css/material-icons/iconfont/material-icons.css') }}"
+          rel="stylesheet">
+    <title>School App</title>
+</head>
+
+<body class="bg-[#05010A] text-white">
+
+<!-- Top Bar -->
+<div class="flex justify-between items-center p-4 bg-[#0C0712] shadow">
+
+    <h1 class="font-bold text-lg">School Admin</h1>
+
+    <a class="text-sm hover:text-gray-300" href="/admin/">
+        Home
+    </a>
+
+</div>
+
+<!-- Page Content -->
+<div class="p-6">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

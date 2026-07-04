@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-5xl mx-auto mt-10">
+
+  <div class="mb-10">
+
+    <h1 class="text-4xl font-bold text-white">
+      Settings
+    </h1>
+
+    <p class="text-gray-400 mt-2">
+      Configure school system preferences
+    </p>
+
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <!-- School Configuration -->
+    <a href="/admin/settings/school"
+       class="settings-card group">
+
+      <div class="flex items-center gap-4">
+
+        <div class="icon-wrapper">
+          <i class="material-icons text-4xl">apartment</i>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-semibold">
+            School Configuration
+          </h2>
+
+          <p class="text-sm text-gray-400 mt-1">
+            Manage school details, logo,
+            academic term and report settings.
+          </p>
+        </div>
+
+      </div>
+
+    </a>
+
+    <!-- Student Behaviour -->
+    <a href="/admin/settings/behaviour"
+       class="settings-card group">
+
+      <div class="flex items-center gap-4">
+
+        <div class="icon-wrapper">
+          <i class="material-icons text-4xl">psychology</i>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-semibold">
+            Student Behaviour Configuration
+          </h2>
+
+          <p class="text-sm text-gray-400 mt-1">
+            Configure conduct grading,
+            remarks and behavioural assessments.
+          </p>
+        </div>
+
+      </div>
+
+    </a>
+
+  </div>
+
+</div>
+
+<style>
+
+.settings-card {
+  @apply bg-[#0C0712]
+         p-8 rounded-2xl
+         border border-gray-800
+         transition-all duration-300
+         text-white;
+}
+
+.settings-card:hover {
+  transform: translateY(-5px);
+  background: #171022;
+  border-color: #2a15e0cc;
+  box-shadow: 0 10px 25px rgba(42,21,224,0.25);
+}
+
+.icon-wrapper {
+  @apply bg-[#1a1225]
+         p-4 rounded-xl
+         text-[#2a15e0cc]
+         transition-all duration-300;
+}
+
+.settings-card:hover .icon-wrapper {
+  @apply text-white;
+  transform: scale(1.08);
+}
+
+</style>
+
+{% endblock %}

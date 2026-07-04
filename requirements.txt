@@ -21,3 +21,4 @@ yarg==0.1.10
 flask-wtf
 
 flask-cors
+wtforms

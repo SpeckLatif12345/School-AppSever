@@ -1,0 +1,263 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto py-4">
+
+  <div class="flex justify-end mb-4 print:hidden">
+    <button
+      onclick="window.print()"
+      class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg">
+      Print Preview
+    </button>
+  </div>
+
+  <div class="report-sheet overflow-hidden">
+
+    <!-- School Name -->
+    <div class="text-center pb-2">
+      <h1 class="text-xl font-bold uppercase break-words">
+        Chrispal International School
+      </h1>
+    </div>
+
+    <!-- School logo and info -->
+    <div class="flex justify-between items-center mt-2 gap-2">
+
+      <img
+        src="{{ url_for('static', filename=settings.logo_path) }}"
+        alt="School Logo"
+        class="w-16 h-16 object-contain flex-shrink-0"
+      >
+
+      <div class="text-center flex-1 min-w-0 px-2">
+        <p class="text-sm font-semibold break-words">KNOWLEDGE IS POWER</p>
+        <p class="text-sm font-semibold break-words">P. O. BOX CO P.M.B.246, TEMA</p>
+        <p class="text-sm font-semibold break-words">Email: chrispal2016@gmail.com</p>
+        <p class="text-sm font-semibold break-words">LOCATION: ADJEI-KOJO</p>
+      </div>
+
+      <img
+        src="{{ url_for('static', filename=settings.logo_path) }}"
+        alt="School Logo"
+        class="w-16 h-16 object-contain flex-shrink-0"
+      >
+
+    </div>
+
+    <!-- Report header -->
+    <div class="text-center mt-2">
+      <h2 class="text-lg font-bold uppercase break-words">
+        PUPIL’S TERMINAL REPORT
+      </h2>
+    </div>
+
+    <!-- Student info -->
+    <div class="flex flex-wrap justify-between text-center mt-2 py-1 gap-2">
+
+      <p class="text-sm font-semibold break-words">NAME : JOHN DOE</p>
+      <p class="text-sm font-semibold break-words">TERM : 1</p>
+      <p class="text-sm font-semibold break-words">FORM : 2</p>
+
+    </div>
+
+    <!-- Dates -->
+    <div class="flex flex-wrap justify-between text-center mt-2 py-1 gap-2">
+
+      <p class="text-sm font-semibold break-words">NUMBER ON ROLL : 12</p>
+      <p class="text-sm font-semibold break-words">VACATION DATE : 19TH DECEMBER, 2025</p>
+      <p class="text-sm font-semibold break-words">NEXT TERM BEGINS : 8TH JANUARY, 2026</p>
+
+    </div>
+
+    <!-- Table -->
+    <div class="mt-2 font-semibold text-sm overflow-x-auto">
+
+      <table class="w-full table-fixed border-collapse border border-black text-center">
+
+        <thead>
+          <tr>
+            <th class="border border-black px-2 py-1 break-words">SUBJECTS</th>
+            <th class="border border-black px-2 py-1">CLASS 50%</th>
+            <th class="border border-black px-2 py-1">EXAMS 50%</th>
+            <th class="border border-black px-2 py-1">TOTAL</th>
+            <th class="border border-black px-2 py-1">GRADE</th>
+            <th class="border border-black px-2 py-1">REMARKS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td class="border border-black px-2 py-1 break-words">Mathematics</td>
+            <td class="border border-black px-2 py-1">40</td>
+            <td class="border border-black px-2 py-1">40</td>
+            <td class="border border-black px-2 py-1">80</td>
+            <td class="border border-black px-2 py-1">A</td>
+            <td class="border border-black px-2 py-1 break-words">Excellent</td>
+          </tr>
+
+          <tr>
+            <td class="border border-black px-2 py-1 break-words">English</td>
+            <td class="border border-black px-2 py-1">35</td>
+            <td class="border border-black px-2 py-1">35</td>
+            <td class="border border-black px-2 py-1">70</td>
+            <td class="border border-black px-2 py-1">B</td>
+            <td class="border border-black px-2 py-1 break-words">Very Good</td>
+          </tr>
+
+          <tr>
+            <td class="border border-black px-2 py-1 break-words">Science</td>
+            <td class="border border-black px-2 py-1">30</td>
+            <td class="border border-black px-2 py-1">30</td>
+            <td class="border border-black px-2 py-1">60</td>
+            <td class="border border-black px-2 py-1">C</td>
+            <td class="border border-black px-2 py-1 break-words">Good</td>
+          </tr>
+
+          <tr>
+            <td class="border border-black px-2 py-1 break-words">Social Studies</td>
+            <td class="border border-black px-2 py-1">25</td>
+            <td class="border border-black px-2 py-1">25</td>
+            <td class="border border-black px-2 py-1">50</td>
+            <td class="border border-black px-2 py-1">D</td>
+            <td class="border border-black px-2 py-1 break-words">Credit</td>
+          </tr>
+
+          <tr>
+            <td class="border border-black px-2 py-1 break-words">Creative Arts</td>
+            <td class="border border-black px-2 py-1">20</td>
+            <td class="border border-black px-2 py-1">20</td>
+            <td class="border border-black px-2 py-1">40</td>
+            <td class="border border-black px-2 py-1">F</td>
+            <td class="border border-black px-2 py-1 break-words">Weak</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Attendance -->
+    <div class="flex flex-wrap justify-between mt-2 py-1 gap-2">
+
+      <p class="text-sm font-semibold break-words">Attendance : 70</p>
+      <p class="text-sm font-semibold break-words">out of : 80</p>
+      <p class="text-sm font-semibold break-words">Promoted to : FORM 3</p>
+
+    </div>
+
+    <!-- Comments -->
+    <div class="mt-2 py-1 space-y-1">
+
+      <p class="text-sm font-semibold break-words">Conduct : SATISFACTORY</p>
+      <p class="text-sm font-semibold break-words">Attitude : SOCIABLE</p>
+      <p class="text-sm font-semibold break-words">Interest : READING</p>
+      <p class="text-sm font-semibold break-words">Class Teacher's Remarks : KEEP IT UP!</p>
+      <p class="text-sm font-semibold break-words">Head Teacher's Remarks : WELL DONE!</p>
+
+    </div>
+
+    <!-- Signatures -->
+    <div class="flex flex-wrap justify-between mt-2 py-1 gap-4">
+
+      <p class="text-sm font-semibold break-words">
+        Class Teacher's Signature : ............
+      </p>
+
+      <p class="text-sm font-semibold break-words">
+        Head Teacher's Signature : ............
+      </p>
+
+    </div>
+
+    <!-- Interpretation -->
+    <div class="flex justify-end mt-2 py-1">
+
+      <div class="w-full max-w-xs border border-black font-bold text-center">
+
+        <h2 class="uppercase">REPORT INTERPRETATIONS</h2>
+
+        <div class="grid grid-cols-3 gap-1 text-xs">
+
+          <div>
+            <p>A</p><p>B</p><p>C</p><p>D</p><p>E</p><p>F</p>
+          </div>
+
+          <div>
+            <p>100-80</p><p>79-70</p><p>69-60</p><p>59-55</p><p>54-50</p><p>49-40</p>
+          </div>
+
+          <div>
+            <p>EXCELLENT</p><p>VERY GOOD</p><p>GOOD</p><p>CREDIT</p><p>PASS</p><p>WEAK</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<style>
+
+@page {
+  size: A4;
+  margin: 8mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Times New Roman", serif;
+  font-style: italic;
+  background: white;
+}
+
+.report-sheet {
+  width: 100%;
+  max-width: 210mm;
+  min-height: 277mm;
+  margin: 0 auto;
+  border: 3px solid black;
+  padding: 8px;
+  background: white;
+  color: black;
+
+  /* KEY FIX */
+  overflow: hidden;
+}
+
+@media print {
+  .print\:hidden {
+    display: none !important;
+  }
+
+  .report-sheet {
+    max-width: 100%;
+    margin: 0;
+    padding: 15px;
+  }
+}
+
+  .break-words {
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+  table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+th,
+td {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+</style>
+
+{% endblock %}

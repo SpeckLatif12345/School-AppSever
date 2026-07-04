@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-6xl mx-auto">
+
+  <!-- Header -->
+  <div class="flex justify-between items-center mb-8">
+
+    <div>
+
+      <!-- Title -->
+      <h1 class="text-3xl font-bold text-white">
+        Grades Management
+      </h1>
+
+      <!-- Class + Subject -->
+      <div class="flex items-center gap-4 mt-3">
+
+        <!-- Class -->
+        <div class="bg-blue-600/20 border border-blue-500
+                    text-blue-300 px-4 py-2 rounded-lg">
+
+          <span class="font-semibold">
+            Class:
+          </span>
+
+          {{ class_name.name }}
+
+        </div>
+
+        <!-- Subject -->
+        <div class="bg-purple-600/20 border border-purple-500
+                    text-purple-300 px-4 py-2 rounded-lg">
+
+          <span class="font-semibold">
+            Subject:
+          </span>
+
+          {{ subject }}
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Table -->
+  <div class="overflow-x-auto rounded-xl border border-gray-800">
+
+    <table class="w-full border-collapse overflow-hidden">
+
+      <!-- Table Head -->
+      <thead class="bg-[#111827] text-gray-300">
+
+        <tr>
+
+          <th class="p-4 text-left">
+            Student Name
+          </th>
+
+          <th class="p-4 text-center">
+            Class Percent
+          </th>
+
+          <th class="p-4 text-center">
+            Exam Percent
+          </th>
+
+          <th class="p-4 text-center">
+            Total
+          </th>
+
+          <th class="p-4 text-center">
+            Grade
+          </th>
+
+        </tr>
+
+      </thead>
+
+      <!-- Table Body -->
+      <tbody class="bg-[#0C0712] text-white">
+
+        {% for row in grade_rows %}
+
+        <tr class="hover:bg-[#1a1225] transition duration-200">
+
+          <!-- Student -->
+          <td class="p-4 border-b border-gray-800 font-medium">
+            {{ row.name }}
+          </td>
+
+          <!-- Class Score -->
+          <td class="p-4 border-b border-gray-800 text-center">
+
+            <span class="
+              inline-block min-w-[70px]
+              px-3 py-2 rounded-lg
+              bg-slate-900 border border-blue-500
+              text-blue-300 font-medium
+            ">
+
+              {{ row.class_percent }}
+
+            </span>
+
+          </td>
+
+          <!-- Exam Score -->
+          <td class="p-4 border-b border-gray-800 text-center">
+
+            <span class="
+              inline-block min-w-[70px]
+              px-3 py-2 rounded-lg
+              bg-indigo-950 border border-purple-500
+              text-purple-300 font-medium
+            ">
+
+              {{ row.exam_percent }}
+
+            </span>
+
+          </td>
+
+          <!-- Total -->
+          <td class="p-4 border-b border-gray-800
+                     text-center">
+
+            <span class="
+              inline-block min-w-[70px]
+              px-3 py-2 rounded-lg
+              bg-gray-900 border border-gray-700
+              text-white font-bold
+            ">
+
+              {{ row.total }}
+
+            </span>
+
+          </td>
+
+          <!-- Grade -->
+          <td class="p-4 border-b border-gray-800 text-center">
+
+            <span class="
+              px-4 py-2 rounded-full
+              text-sm font-semibold text-white
+
+              {% if row.color == 'green' %}
+                bg-green-600
+
+              {% elif row.color == 'blue' %}
+                bg-blue-600
+
+              {% elif row.color == 'yellow' %}
+                bg-yellow-500 text-black
+
+              {% elif row.color == 'orange' %}
+                bg-orange-500
+
+              {% else %}
+                bg-red-600
+              {% endif %}
+            ">
+
+              {{ row.letter }}
+
+            </span>
+
+          </td>
+
+        </tr>
+
+        {% endfor %}
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+{% endblock %}

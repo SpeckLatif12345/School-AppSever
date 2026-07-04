@@ -6,4 +6,5 @@ class Config:
     SQLALCHEMY_DATABASE_URI = "sqlite:///school.db"
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     UPLOAD_FOLDER = "uploads"
+    STATIC_FOLDER = "static/uploads"
     ALLOWED_EXTENSIONS = {"pdf", "docx"}

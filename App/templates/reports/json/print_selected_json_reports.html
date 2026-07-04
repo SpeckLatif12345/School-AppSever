@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+
+    <title>School Report Card</title>
+
+    <style>
+        @page {
+          size: A4;
+          margin: 8mm;
+        }
+
+        * {
+          box-sizing: border-box;
+        }
+
+        body {
+          margin: 0;
+          font-family: "Times New Roman", serif;
+          font-style: italic;
+          background: white;
+          color: black;
+        }
+
+        .container {
+          max-width: 210mm;
+          margin: 0 auto;
+          padding: 10px;
+        }
+
+        .report-sheet {
+          width: 100%;
+          min-height: 277mm;
+          border: 7px solid black;
+          padding: 18px;
+          background: white;
+          overflow: hidden;
+        }
+
+        .page{
+    margin:0 auto 10mm auto;
+    page-break-after:always;
+    break-after:page;
+}
+
+.page:last-child{
+    page-break-after:auto;
+    break-after:auto;
+}
+
+
+
+@media print{
+
+    body{
+        margin:0;
+        padding:0;
+    }
+
+    .container{
+        padding:0;
+        margin:0;
+        max-width:none;
+    }
+
+    .page{
+        margin:0;
+        page-break-after:always;
+        break-after:page;
+    }
+
+    .page:last-child{
+        page-break-after:auto;
+        break-after:auto;
+    }
+
+    .print-hidden{
+        display:none;
+    }
+
+}
+
+        .text-center { text-align: center; }
+        .flex { display: flex; }
+        .justify-between { justify-content: space-between; }
+        .justify-end { justify-content: flex-end; }
+        .items-center { align-items: center; }
+        .flex-wrap { flex-wrap: wrap; }
+        .gap-2 { gap: 8px; }
+        .gap-4 { gap: 16px; }
+
+        .mt-2 { margin-top: 8px; }
+        .py-1 { padding-top: 4px; padding-bottom: 4px; }
+        .pb-2 { padding-bottom: 8px; }
+
+        .text-sm { font-size: 12px; }
+        .text-lg { font-size: 14px; }
+        .text-xl { font-size: 16px; }
+
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+
+        .uppercase { text-transform: uppercase; }
+
+        img {
+          width: 64px;
+          height: 64px;
+          object-fit: contain;
+          flex-shrink: 0;
+        }
+
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          table-layout: fixed;
+        }
+
+        th, td {
+          border: 1px solid black;
+          padding: 4px;
+          text-align: center;
+          word-break: break-word;
+          overflow-wrap: break-word;
+        }
+
+         td {
+      white-space: nowrap;
+        overflow: visible;
+      text-overflow: clip;
+    }
+
+    tbody tr:last-child td {
+      white-space: nowrap;
+    }
+
+
+
+
+    th:nth-child(1),
+    td:nth-child(1) {
+      width: 25%;
+    }
+
+
+    th:nth-child(5),
+    td:nth-child(5) {
+      width: 10%;
+    }
+
+    th:nth-child(6),
+    td:nth-child(6) {
+      width: 20%;
+    }
+
+
+
+
+
+        .print-hidden {
+          display: block;
+        }
+
+        .student-info{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    margin-top:8px;
+    padding:4px 0;
+}
+
+.student-info .left{
+    text-align:left;
+    font-size:12px;
+    font-weight:600;
+}
+
+.student-info .center{
+    text-align:center;
+    font-size:12px;
+    font-weight:600;
+}
+
+.student-info .right{
+    text-align:right;
+    font-size:12px;
+    font-weight:600;
+}
+
+        @media print {
+          .print-hidden {
+            display: none !important;
+          }
+
+          body {
+            background: white;
+          }
+
+          .container {
+            padding: 0;
+          }
+
+          .report-sheet {
+            margin: 0;
+            padding: 10px;
+
+          }
+        }
+
+        .interpretation {
+          width: 260px;
+          border: 1px solid black;
+          text-align: center;
+          font-weight: bold;
+        }
+
+        .grid-3 {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 4px;
+          font-size: 11px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+
+    <div class="print-hidden" style="text-align:right; margin-bottom:10px;">
+        <button onclick="window.print()"
+                style="padding:8px 16px; background:#2563eb; color:white; border:none; border-radius:6px;">
+            Print Preview
+        </button>
+    </div>
+
+    {% for student in students %}
+    {% set subjects = student.subjects %}
+
+
+    <div class="page">
+
+        <div class="report-sheet">
+
+
+            <div class="text-center pb-2">
+                <h1 class="text-2xl font-bold uppercase">{{settings.school_name}}</h1>
+            </div>
+
+            <div class="flex justify-between items-center mt-2 gap-2">
+
+                <img
+                        alt="School Logo"
+                        class="w-16 h-16 object-contain flex-shrink-0"
+                        src="{{ url_for('static', filename=settings.logo_path) }}"
+                >
+
+                <div class="text-center" style="flex:1;">
+                    <p class="text-sm font-semibold"> {{ settings.motto }}</p>
+                    <p class="text-sm font-semibold"> {{ settings.address }}</p>
+                    <p class="text-sm font-semibold">Email: {{settings.email }} </p>
+                    <p class="text-sm font-semibold">{{settings.location}}</p>
+                </div>
+
+                <img
+                        alt="School Logo"
+                        class="w-16 h-16 object-contain flex-shrink-0"
+                        src="{{ url_for('static', filename=settings.logo_path) }}"
+                >
+
+            </div>
+
+            <div class="text-center mt-2">
+                <h2 class="text-lg font-bold uppercase">PUPIL’S TERMINAL REPORT</h2>
+            </div>
+
+            <div class="student-info">
+                <div class="left">
+                    NAME : {{ student.name }}
+                </div>
+
+                <div class="center">
+                    TERM : {{ settings.term }}
+                </div>
+
+                <div class="right">
+                    {{ class_name }}
+                </div>
+            </div>
+            <div class="flex justify-between mt-2 py-1 flex-wrap gap-2">
+                <p class="text-sm font-semibold">NUMBER ON ROLL : {{students|length}}</p>
+                <p class="text-sm font-semibold">VACATION DATE : {{ settings.vacation_date.strftime("%d %B, %Y") }}</p>
+                <p class="text-sm font-semibold">NEXT TERM BEGINS : {{ settings.next_term_date.strftime("%d %B, %Y")
+                    }}</p>
+            </div>
+
+            <div class="mt-2 text-sm font-semibold">
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th>SUBJECTS</th>
+                        <th>CLASS SCORE 50%</th>
+                        <th>EXAMS SCORE 50%</th>
+                        <th>TOTAL</th>
+                        <th>GRADE</th>
+                        <th>REMARKS</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for subject_name, subject in subjects.items() %}
+
+                    <tr>
+
+                        <td>{{ subject_name}}</td>
+
+                        <td>{{ subject.classPercent }}</td>
+
+                        <td>{{ subject.examPercent }}</td>
+
+                        <td>{{ subject.totalScore }}</td>
+
+                        <td>{{ subject.letter}}</td>
+
+                        <td>{{ subject.remarks }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+
+            <div class="flex justify-between mt-2 py-1 flex-wrap gap-2">
+                <p class="text-sm font-semibold">Attendance : .........</p>
+                <p class="text-sm font-semibold">out of : ........</p>
+                <p class="text-sm font-semibold">Promoted to : ............</p>
+            </div>
+
+            <div class="mt-2">
+                <p class="text-sm font-semibold">Conduct : {{behaviour.conduct}}</p>
+                <p class="text-sm font-semibold">Attitude : {{behaviour.attitude}}</p>
+                <p class="text-sm font-semibold">Interest : {{behaviour.interest}}</p>
+                <p class="text-sm font-semibold">Class Teacher's Remarks : {{behaviour.class_teacher_remarks}}</p>
+                <p class="text-sm font-semibold">Head Teacher's Remarks : {{behaviour.head_teacher_remarks}}</p>
+            </div>
+
+            <div class="flex justify-end mt-2   gap-4">
+
+                <p class="text-sm font-semibold ">Head Teacher's Signature : ........................</p>
+            </div>
+
+            <div class="flex justify-end mt-2">
+
+                <div class="interpretation">
+
+                    <div class="uppercase">Report Interpretations</div>
+
+                    <div class="grid-3">
+                        <div>
+                            <p>A</p>
+                            <p>B</p>
+                            <p>C</p>
+                            <p>D</p>
+                            <p>E</p>
+                            <p>F</p>
+                        </div>
+
+                        <div>
+                            <p>100-80</p>
+                            <p>79-70</p>
+                            <p>69-60</p>
+                            <p>59-55</p>
+                            <p>54-50</p>
+                            <p>49-40</p>
+                        </div>
+
+                        <div>
+                            <p>EXCELLENT</p>
+                            <p>VERY GOOD</p>
+                            <p>GOOD</p>
+                            <p>CREDIT</p>
+                            <p>PASS</p>
+                            <p>WEAK</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {% endfor %}
+
+</div>
+
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-5xl mx-auto">
+
+    <h2 class="text-2xl font-bold mb-6 text-white">Grades</h2>
+
+    <!-- Form -->
+    <form action="/admin/grades/view" class="space-y-6" method="GET">
+
+        <!-- Selectors -->
+        <div class="grid grid-cols-2 gap-4">
+
+            <!-- Class -->
+            <select class="w-full p-3 rounded-lg bg-slate-900 text-white
+                     border border-blue-500
+                     focus:outline-none focus:ring-2 focus:ring-blue-400
+                     transition" id="classSelect"
+                    name="class_id" required>
+                <option value="">Select Class</option>
+                {% for c in classes %}
+                <option value="{{ c.id }}">{{ c.name }}</option>
+                {% endfor %}
+            </select>
+
+            <!-- Subject -->
+            <select class="w-full p-3 rounded-lg bg-indigo-950 text-white
+                     border border-purple-500
+                     focus:outline-none focus:ring-2 focus:ring-purple-400
+                     transition" id="subjectSelect"
+                    name="subject" required>
+                <option value="">Select Subject</option>
+                {% for s in subjects %}
+                <option value="{{ s }}">{{ s }}</option>
+                {% endfor %}
+            </select>
+
+        </div>
+
+        <div class="relative group">
+
+            <button class="bg-green-600 disabled:bg-gray-500
+           text-white px-5 py-2 rounded-lg"
+                    disabled
+                    id="submitBtn"
+                    type="submit">
+                Load Grades
+            </button>
+
+
+        </div>
+
+
+    </form>
+
+</div>
+
+
+<script>
+    const classSelect = document.getElementById("classSelect");
+    const subjectSelect = document.getElementById("subjectSelect");
+    const btn = document.getElementById("submitBtn");
+
+    function check() {
+      btn.disabled = !(classSelect.value && subjectSelect.value);
+
+    }
+
+    classSelect.addEventListener("change", check);
+    subjectSelect.addEventListener("change", check);
+    check();
+</script>
+
+{% endblock %}
