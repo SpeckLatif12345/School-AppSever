@@ -44,6 +44,9 @@ def get_behaviour_from_db():
 def save_settings(settings):
     db.session.commit()
 
+@app.route("/")
+def home():
+    return redirect(url_for("admin.home"))
 
 @admin_bp.route("/")
 def home():
@@ -228,7 +231,7 @@ def behaviour_settings():
     return render_template("student_behaviour.html", form=form, behaviour=behaviour)
 
 
-@admin_bp.route("/reports", methods=["GET", "POST"])
+@admin_bp.route("/reports", methods=["GET"])
 def reports_home():
     return render_template("reports.html")
 

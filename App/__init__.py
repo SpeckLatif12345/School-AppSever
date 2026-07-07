@@ -1,14 +1,44 @@
+
 from flask import Flask
 from flask_cors import CORS
 from App.models import db
-from config import Config
+import os
+import sys
+
+
+def resource_path(relative_path):
+    """Returns the correct path in development and after PyInstaller packaging."""
+    if getattr(sys, "frozen", False):
+        # Running from the packaged executable
+        base_path = sys._MEIPASS
+    else:
+        # Running from source code
+        base_path = os.path.abspath(".")
+
+    return os.path.join(base_path, relative_path)
+
+# Folder where the executable (or app.py during development) lives
+if getattr(sys, "frozen", False):
+    BASE_DIR = os.path.dirname(sys.executable)
+else:
+    BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+    print(BASE_DIR)
 
 
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    template_folder=resource_path("templates"),
+    static_folder=resource_path("static")
+)
 CORS(app)
-app.config.from_object(Config)
 
+
+
+
+
+from config import Config
+app.config.from_object(Config)
 # passing app instance to db
 db.init_app(app)
 

@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>School Report Card</title>
+
+   <style>
+        @page {
+          size: A4;
+          margin: 8mm;
+        }
+
+        * {
+          box-sizing: border-box;
+        }
+
+        html, body {
+        margin:0;
+    padding:0;
+    background:#fff;
+    color:#000;
+
+    font-family:" Calibri ,Times New Roman", serif;
+    font-style:italic;
+    font-weight:700;
+     font-size: 11pt;
+     line-height: 1.15;
+
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+        }
+
+        .container {
+          max-width: 210mm;
+          margin: 0 auto;
+          padding: 10px;
+        }
+
+        .report-sheet {
+          width: 100%;
+           min-height: 275mm;
+          border: 7px solid black;
+          padding: 18px;
+          background: white;
+          overflow: hidden;
+
+
+        }
+
+        .page{
+
+        width:210mm;
+    margin:0 auto 10mm auto;
+    padding: 5mm 0;
+     overflow:hidden;
+    page-break-after:always;
+    break-after:page;
+}
+
+.page:last-child{
+    page-break-after:auto;
+    break-after:auto;
+}
+
+
+
+@media print{
+
+    body{
+        margin:0;
+        padding:0;
+    }
+
+    .container{
+        padding:0;
+        margin:0;
+        max-width:none;
+    }
+
+    .page{
+        margin:0;
+        page-break-after:always;
+        break-after:page;
+    }
+
+    .page:last-child{
+        page-break-after:auto;
+        break-after:auto;
+    }
+
+    .print-hidden{
+        display:none;
+    }
+
+}
+
+        .text-center { text-align: center; }
+        .flex { display: flex; }
+        .justify-between { justify-content: space-between; }
+        .justify-end { justify-content: flex-end; }
+        .items-center { align-items: center; }
+        .flex-wrap { flex-wrap: wrap; }
+        .gap-2 { gap: 8px; }
+        .gap-4 { gap: 16px; }
+
+        .mt-2 { margin-top: 4px; }
+        .py-1 { padding:2px, 0 }
+        .pb-2 { padding-bottom: 4px; }
+
+        .text-sm { font-size: 13px; }
+        .text-lg { font-size: 15px; }
+        .text-xl { font-size: 18px; }
+
+        .font-semibold { font-weight: 700; }
+        .font-bold { font-weight: 900; }
+
+        .uppercase { text-transform: uppercase; }
+
+        img {
+          width: 60px;
+          height: 60px;
+          object-fit: contain;
+          flex-shrink: 0;
+        }
+
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          table-layout: fixed;
+        }
+
+        th, td {
+          border: 2px solid black;
+          vertical-align: middle;
+          padding: 6px;
+          text-align: center;
+          word-break: break-word;
+          overflow-wrap: break-word;
+
+        }
+
+         td {
+      white-space: nowrap;
+        overflow: visible;
+      text-overflow: clip;
+      text-transform: uppercase;
+    }
+
+    tbody tr:last-child td {
+      white-space: nowrap;
+    }
+
+
+
+
+    th:nth-child(1),
+    td:nth-child(1) {
+      width: 25%;
+    }
+
+   th:nth-child(2),
+  td:nth-child(2){
+  width: 10% ;}
+
+  th:nth-child(3),
+  td:nth-child(3){
+  width: 10% ;}
+
+   th:nth-child(4),
+  td:nth-child(4){
+  width: 10% ;}
+
+
+    th:nth-child(5),
+    td:nth-child(5) {
+      width: 10%;
+    }
+
+    th:nth-child(6),
+    td:nth-child(6) {
+      width: 20%;
+    }
+
+
+
+
+
+
+
+
+        .print-hidden {
+          display: block;
+        }
+
+        .student-info{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    margin-top:8px;
+    padding:4px 0;
+}
+
+.student-info .left{
+    text-align:left;
+
+    text-transform: uppercase;
+}
+
+.student-info .center{
+    text-align:center;
+
+}
+
+.student-info .right{
+    text-align:right;
+    0;
+}
+
+        .roll{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    margin-top:8px;
+    margin-bottom:10px;
+    padding:4px 0;
+}
+
+
+.roll .left{
+    text-align:left;
+
+    text-transform: uppercase;
+}
+
+.roll .center{
+    text-align:center;
+
+}
+
+.roll .right{
+    text-align:right;
+    0;
+}
+
+
+
+
+        @media print {
+          .print-hidden {
+            display: none !important;
+          }
+
+          body {
+            background: white;
+
+          }
+
+          .container {
+            padding: 0;
+          }
+
+          .report-sheet {
+            margin: 0;
+            padding: 10px;
+
+          }
+        }
+
+        .interpretation {
+
+    width:270px;
+
+    border:2px solid #000;
+
+    text-align:center;
+
+    font-weight:700;
+        }
+
+        .grid-3 {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 4px;
+          font-size: 11px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="print-hidden" style="text-align:right; margin-bottom:10px;">
+    <button onclick="window.print()" style="padding:8px 16px; background:#2563eb; color:white; border:none; border-radius:6px;">
+      Print Preview
+    </button>
+  </div>
+
+  <div class="report-sheet">
+
+    <div class="text-center pb-2">
+      <h1 class="text-2xl font-bold uppercase">Chrispal International School</h1>
+    </div>
+
+    <div class="flex justify-between items-center mt-2 gap-2">
+
+      <img
+        src="{{ url_for('static', filename=settings.logo_path) }}"
+        alt="School Logo"
+        class="w-16 h-16 object-contain flex-shrink-0"
+      >
+
+      <div class="text-center" style="flex:1;">
+        <p class="text-sm font-semibold">KNOWLEDGE IS POWER</p>
+        <p class="text-sm font-semibold">P. O. BOX CO P.M.B.246, TEMA</p>
+        <p class="text-sm font-semibold">Email: chrispal2016@gmail.com</p>
+        <p class="text-sm font-semibold">LOCATION: ADJEI-KOJO</p>
+      </div>
+
+     <img
+        src="{{ url_for('static', filename=settings.logo_path) }}"
+        alt="School Logo"
+        class="w-16 h-16 object-contain flex-shrink-0"
+      >
+
+    </div>
+
+    <div class="text-center mt-2">
+      <h2 class="text-lg font-bold uppercase">PUPIL’S TERMINAL REPORT</h2>
+    </div>
+
+    <div class="flex justify-between mt-2 py-1 flex-wrap gap-2">
+      <p class="text-sm font-semibold">NAME : ..........</p>
+      <p class="text-sm font-semibold">TERM : ........</p>
+      <p class="text-sm font-semibold">FORM : ...........</p>
+    </div>
+
+    <div class="flex justify-between mt-2 py-1 flex-wrap gap-2">
+      <p class="text-sm font-semibold">NUMBER ON ROLL : ...........</p>
+      <p class="text-sm font-semibold">VACATION DATE : ............</p>
+      <p class="text-sm font-semibold">NEXT TERM BEGINS : ............</p>
+    </div>
+
+    <div class="mt-2 text-sm font-semibold">
+
+      <table>
+        <thead>
+          <tr>
+            <th>SUBJECTS</th>
+            <th>CLASS SCORE 50%</th>
+            <th>EXAMS SCORE 50%</th>
+            <th>TOTAL</th>
+            <th>GRADE</th>
+            <th>REMARKS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>MATHEMATICS</td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <td>ENGLISH LANGUAGE</td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <td>INTEGRATED SCIENCE</td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <td>SOCIAL STUDIES</td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <td>CREATIVE ARTS</td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+         <tr>
+            <td>CAREER TECHNOLOGY</td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+         <tr>
+            <td>COMPUTING</td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+         <tr>
+            <td>FRENCH</td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+        <tr>
+            <td>TWI</td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+    <div class="flex justify-between mt-2 py-1 flex-wrap gap-2">
+      <p class="text-sm font-semibold">Attendance : .........</p>
+      <p class="text-sm font-semibold">out of : ........</p>
+      <p class="text-sm font-semibold">Promoted to : ............</p>
+    </div>
+
+    <div class="mt-2">
+      <p class="text-sm font-semibold">Conduct : ............</p>
+      <p class="text-sm font-semibold">Attitude : ............</p>
+      <p class="text-sm font-semibold">Interest : ..........</p>
+      <p class="text-sm font-semibold">Class Teacher's Remarks : .........</p>
+      <p class="text-sm font-semibold">Head Teacher's Remarks : ............</p>
+    </div>
+
+    <div class="flex justify-end mt-2   gap-4">
+
+      <p class="text-sm font-semibold ">Head Teacher's Signature : ........................</p>
+    </div>
+
+    <div class="flex justify-end mt-2">
+
+      <div class="interpretation">
+
+        <div class="uppercase">Report Interpretations</div>
+
+        <div class="grid-3">
+          <div>
+            <p>A</p><p>B</p><p>C</p><p>D</p><p>E</p><p>F</p>
+          </div>
+
+          <div>
+            <p>100-80</p><p>79-70</p><p>69-60</p><p>59-55</p><p>54-50</p><p>49-40</p>
+          </div>
+
+          <div>
+            <p>EXCELLENT</p><p>VERY GOOD</p><p>GOOD</p><p>CREDIT</p><p>PASS</p><p>WEAK</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
