@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8"/>
+    <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+
+    <title>School Report Card</title>
+
+    <style>
+        @page {
+          size: A4;
+          margin: 8mm;
+        }
+
+        * {
+          box-sizing: border-box;
+        }
+
+        html, body {
+        margin:0;
+    padding:0;
+    background:#fff;
+    color:#000;
+
+    font-family: "Calibri",;
+font-style:italic;
+font-weight: 700;
+     font-size: 10pt;
+     line-height: 1.15;
+
+
+        }
+
+
+@font-face {
+    font-family: "Calibri";
+    src: url("fonts/calibri.ttf");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Calibri";
+    src: url("fonts/calibrib.ttf");
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Calibri";
+    src: url("fonts/calibrii.ttf");
+    font-weight: normal;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "Calibri";
+    src: url("fonts/calibriz.ttf");
+    font-weight: bold;
+    font-style: italic;
+}
+
+
+        p,h1,h2,h3 {
+    margin:0;
+    padding:0;
+}
+
+p {
+    margin: 0 0 3px 0;
+    padding: 0;
+}
+
+
+
+h2 {
+    font-size: 18px;
+    line-height: 22px;
+    margin: 4px 0;
+    padding: 0;
+}
+
+h3 {
+    font-size: 16px;
+    line-height: 20px;
+    margin: 3px 0;
+    padding: 0;
+}
+
+        .container {
+          width:194mm;
+          margin: 0 auto;
+          padding: 10px;
+        }
+
+        .report-sheet {
+          width:194mm;
+          height:270mm;
+          border: 7px solid black;
+         padding:8mm;
+         box-sizing:border-box;
+          background: white;
+          overflow: hidden;
+
+
+        }
+
+        .page{
+        width:194mm;
+    margin:0 auto 10mm auto;
+    padding: 5mm 0;
+     overflow:hidden;
+    page-break-after:always;
+    break-after:page;
+}
+
+.page:last-child{
+    page-break-after:auto;
+    break-after:auto;
+}
+
+
+
+        .text-center { text-align: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-end { justify-content: flex-end; }
+        .items-center { align-items: center; }
+         .flex { display: flex; }
+
+
+
+
+
+
+        .mt-2 { margin-top: 4px; }
+        .py-1 { padding:2px, 0 }
+        .pb-2 { padding-bottom: 4px; }
+        .pt-2 {padding-top: 8px}
+        .pt-4 { padding-top: 16px; }
+
+
+        .text-lg { font-size: 14pt; }
+        .text-xl { font-size: 16pt; }
+        .left {text-align : left; }
+        .right {text-align : right;}
+        .center {text-align: center; }
+
+
+
+        .font-bold { font-weight: 900; }
+
+
+
+
+        img {
+    max-width:60px;
+    max-height:60px;
+
+}
+
+
+.school-name {
+    font-size:14pt;
+    line-height:28px;
+    font-weight:900;
+    text-transform:uppercase;
+    margin:0;
+    margin-top : 10px;
+}
+
+
+.school-header {
+    width:100%;
+    margin-top:10px;
+}
+.school-header td {
+   border:none;
+   }
+.logo-cell {
+    width:20%;
+    text-align:center;
+}
+.school-info {
+    width:60%;
+    text-align:center;
+}
+
+
+
+.report-title {
+    font-size:14pt;
+    line-height:22px;
+    font-weight:700;
+    text-transform:uppercase;
+    margin:4px 0;
+}
+
+
+       .student-table {
+          width: 100%;
+          border-collapse: collapse;
+          table-layout: fixed;
+        }
+
+       .student-table th, td {
+          border: 2px solid black;
+          vertical-align: middle;
+          padding: 6px;
+          text-align: center;
+          word-break: break-word;
+          overflow-wrap: break-word;
+          page-break-inside:auto;
+
+        }
+
+         .student-table td {
+      white-space: nowrap;
+        overflow: visible;
+      text-overflow: clip;
+      text-transform: uppercase;
+    }
+
+  .student-table  tbody tr:last-child td {
+      white-space: nowrap;
+    }
+
+  .student-table  tr{
+page-break-inside:avoid;
+
+}
+
+
+.student-table th:nth-child(1),
+.student-table td:nth-child(1) {
+    width: 35%;
+}
+
+.student-table th:nth-child(2),
+.student-table td:nth-child(2) {
+    width: 10%;
+}
+
+.student-table th:nth-child(3),
+.student-table td:nth-child(3) {
+    width: 10%;
+}
+
+.student-table th:nth-child(4),
+.student-table td:nth-child(4) {
+    width: 10%;
+}
+
+.student-table th:nth-child(5),
+.student-table td:nth-child(5) {
+    width: 10%;
+}
+
+.student-table th:nth-child(6),
+.student-table td:nth-child(6) {
+    width: 20%;
+}
+
+.student-table .remarks{
+ text-transform: capitalize;
+}
+
+
+
+
+
+.info-table{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:8px;
+    width:100%;
+
+
+}
+
+.info-table div:nth-child(1){
+    flex:1;
+    text-align:left;
+    width:30%;
+     white-space: nowrap;
+        overflow: visible;
+      text-overflow: clip;
+
+
+}
+
+.info-table div:nth-child(2){
+    flex:1;
+    text-align:center;
+    width:26%;
+
+}
+
+.info-table div:nth-child(3){
+    flex:1;
+    text-align:right;
+    width:20%;
+
+}
+
+.value{
+text-transform:uppercase
+}
+
+
+     .roll-table {
+    width:100%;
+     text-transform: uppercase;
+    margin-top:8px;
+    margin-bottom:10px;
+    white-space: nowrap;
+        overflow: visible;
+      text-overflow: clip;
+}
+
+.roll-table td {
+    font-size:9pt;
+    border:none;
+}
+.roll-left {
+    text-align:left;
+     width:33%
+}
+.roll-center {
+    text-align:center;
+}
+ .roll-right {
+    text-align:right;
+}
+
+
+.attendance-table {
+    width:100%;
+     text-transform: uppercase;
+    margin-top:8px;
+    margin-bottom:10px;;
+}
+.attendance-table td {
+    width:33.33%;
+       border:none;
+    padding:4px 0;
+    font-size:13px;
+    font-weight:bold
+
+}
+
+
+
+.attendance-table-left {
+text-align:left
+}
+
+.attendance-table-center {
+text-align:center
+}
+
+.attendance-table-right {
+text-align:right
+}
+
+.remarks {
+   margin-top:20px;
+   }
+.label {
+    text-transform: uppercase;
+    font-weight: bold;
+}
+.behaviour-info{
+  margin-top:8px;
+  }
+
+
+
+.interpretation-wrapper{
+    width:100%;
+    margin-top:16px;
+    text-align:right;
+}
+
+.interpretation-title{
+    display:inline-block;
+    width:270px;
+    padding:4px;
+    border:2px solid #000;
+    border-bottom:none;
+    text-align:center;
+    font-weight:bold;
+    text-transform:uppercase;
+    box-sizing:border-box;
+
+}
+
+.interpretation-table{
+    width:270px;
+    margin-left:auto;
+    border:2px solid #000;
+    border-collapse:collapse;
+      table-layout:fixed;
+}
+
+.interpretation-table td{
+   width:33.33%;
+    border:none;
+    padding:2px 6px;
+    font-size:11px;
+    text-align:center;
+    white-space:nowrap;
+    vertical-align:middle;
+}
+
+
+
+
+
+@media print{
+
+    body{
+        margin:0;
+        padding:0;
+    }
+
+    .container{
+        padding:0;
+        margin:0;
+        max-width:none;
+    }
+
+    .page{
+        margin:0;
+        page-break-after:always;
+        break-after:page;
+    }
+
+    .page:last-child{
+        page-break-after:auto;
+        break-after:auto;
+    }
+
+    .print-hidden{
+        display:none;
+    }
+
+}
+
+
+        @media print {
+          .print-hidden {
+            display: none !important;
+          }
+
+          body {
+            background: white;
+
+          }
+
+          .container {
+            padding: 0;
+          }
+
+          .report-sheet {
+            margin: 0;
+            padding: 10px;
+
+          }
+        }
+
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+
+    <div class="print-hidden"
+         style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <button onclick="window.location.href='/'"
+                style=" padding:8px 16px; background:#2563eb; color:white; border:none; border-radius:6px;">
+
+            Home
+        </button>
+        <button onclick="window.location.href='/admin/reports'"
+                style="padding:8px 16px; background:#2563eb; color:white; border:none; border-radius:6px;">
+            Reports Center
+        </button>
+        <button onclick="window.location.href='/admin/reports/pdf/{{ report_id }}'"
+                style="padding:8px 16px; background:#2563eb; color:white; border:none; border-radius:6px;">
+            Generate Reports
+        </button>
+    </div>
+
+    {% for student in students %}
+    {% set subjects = student.subjects %}
+
+
+    <div class="page">
+
+        <div class="report-sheet">
+
+
+            <div class="school-name text-center  ">
+                <h1>{{settings.school_name}}</h1>
+            </div>
+
+            <table class="school-header ">
+                <tr>
+
+                    <td class="logo-cell">
+                        <img src="{{ url_for('admin.uploaded_file', filename=settings.logo_path) }}">
+                    </td>
+
+
+                    <td class="school-info ">
+
+                        <p class="  pt-2"> {{ settings.motto }}</p>
+                        <p class="  pt-2"> {{ settings.address }}</p>
+                        <p class="  pt-2">Email: {{settings.email }} </p>
+                        <p class=" pt-2">{{settings.location}}</p>
+
+                    </td>
+
+
+                    <td class="logo-cell">
+                        <img src="{{ url_for('admin.uploaded_file', filename=settings.logo_path) }}">
+                    </td>
+
+                </tr>
+            </table>
+
+            <div class="report-title text-center mt-2">
+                <h2 class=" font-bold ">PUPIL’S TERMINAL REPORT</h2>
+            </div>
+
+            <div class="info-table">
+                <div class="left">
+                    NAME : <span class="value ">{{student.name}}</span>
+                </div>
+
+                <div class="center">
+                    TERM : <span CLASS="value">{{settings.term}}</span>
+                </div>
+
+                <div class="right">
+                   CLASS :<span class="value"> {{ class_name.replace('CLASS', '').replace('class', '').strip() }}</span>
+                </div>
+
+            </div>
+
+            <table class="roll-table">
+
+                <tr>
+
+                    <td class="roll-left">
+                        NUMBER ON ROLL : {{students|length}}
+                    </td>
+
+
+                    <td class="roll-center">
+                        VACATION DATE : {{ settings.vacation_date.strftime("%d %B, %Y") }}
+                    </td>
+
+
+                    <td class="roll-right">
+                        NEXT TERM BEGINS : {{ settings.next_term_date.strftime("%d %B, %Y") }}
+                    </td>
+
+                </tr>
+
+            </table>
+
+
+            <div class="mt-2  ">
+
+                <table class="student-table">
+                    <thead>
+                    <tr>
+                        <th>SUBJECTS</th>
+                        <th>CLASS SCORE<br>50%</th>
+                        <th>EXAMS SCORE<br>50%</th>
+                        <th>TOTAL</th>
+                        <th>GRADE</th>
+                        <th>REMARKS</th>
+                    </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for subject_name, subject in subjects.items() %}
+
+                    <tr>
+
+                        <td>{{ subject_name}}</td>
+
+                        <td>{{ subject.classPercent }}</td>
+
+                        <td>{{ subject.examPercent }}</td>
+
+                        <td>{{ subject.totalScore }}</td>
+
+                        <td>{{ subject.letter}}</td>
+
+                        <td class="remarks">{{ subject.remarks }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+
+            <table class="attendance-table">
+
+                <tr>
+
+                    <td class="attendance-table-left">
+                        Attendance : {{ student.attendance or "................." }}
+                    </td>
+
+                    <td class="attendance-table-center">
+                        Out of : {{ totalAttendance or "................." }}
+                    </td>
+
+                    <td class="attendance-table-right">
+                        Promoted to : {{ student.promoted_to or "................." }}
+                    </td>
+
+                </tr>
+
+            </table>
+
+            <div class="remarks  font-semibold">
+                <p class="behaviour-info  "><span class="label">Conduct : </span>
+                    {{ (student.behaviour.get("conduct") if student.behaviour
+                    else None) or
+                    behaviour.conduct }} </p>
+                <p class="behaviour-info "><span class="label">Attitude : </span>
+                    {{ (student.behaviour.get("attitude") if student.behaviour
+                    else None) or behaviour.attitude }}
+                </p>
+                <p class="behaviour-info  "><span class="label">Interest : </span>
+                    {{ (student.behaviour.get("interest") if student.behaviour
+                    else None) or behaviour.interest }}</p>
+                <p class="behaviour-info  "><span class="label">Class Teacher's Remarks : </span>
+                    {{ (student.behaviour
+                    .get("class_teacher_remarks") if student.behaviour else None) or
+                    behaviour.class_teacher_remarks }}</p>
+                <p class="behaviour-info  "><span class="label">Head Teacher's Remarks : </span>
+                    {{behaviour.head_teacher_remarks}}</p>
+            </div>
+
+            <div class="flex justify-end mt-2   pt-4">
+                <p >Head Teacher's Signature : ........................</p>
+            </div>
+
+            <div class="interpretation-wrapper mt-2">
+
+                <div class="interpretation-title">
+                    REPORT INTERPRETATIONS
+                </div>
+
+                <table class="interpretation-table">
+                    <tbody>
+                    <tr>
+                        <td>A</td>
+                        <td>100–80</td>
+                        <td>EXCELLENT</td>
+                    </tr>
+                    <tr>
+                        <td>B</td>
+                        <td>79–70</td>
+                        <td>VERY GOOD</td>
+                    </tr>
+                    <tr>
+                        <td>C</td>
+                        <td>69–60</td>
+                        <td>GOOD</td>
+                    </tr>
+                    <tr>
+                        <td>D</td>
+                        <td>59–55</td>
+                        <td>CREDIT</td>
+                    </tr>
+                    <tr>
+                        <td>E</td>
+                        <td>54–50</td>
+                        <td>PASS</td>
+                    </tr>
+                    <tr>
+                        <td>F</td>
+                        <td>49–40</td>
+                        <td>WEAK</td>
+                    </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {% endfor %}
+
+</div>
+
+
+</body>
+</html>

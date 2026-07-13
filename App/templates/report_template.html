@@ -24,7 +24,7 @@
     color:#000;
 
     font-family:" Calibri ,Times New Roman", serif;
-    font-style:italic;
+    font-style:normal;
     font-weight:700;
      font-size: 11pt;
      line-height: 1.15;
@@ -105,8 +105,8 @@
         .justify-end { justify-content: flex-end; }
         .items-center { align-items: center; }
         .flex-wrap { flex-wrap: wrap; }
-        .gap-2 { gap: 8px; }
-        .gap-4 { gap: 16px; }
+        .gap-2 { padding: 8px; }
+        .gap-4 { padding: 16px; }
 
         .mt-2 { margin-top: 4px; }
         .py-1 { padding:2px, 0 }
@@ -330,7 +330,7 @@
                 <img
                         alt="School Logo"
                         class="w-16 h-16 object-contain flex-shrink-0"
-                        src="{{ url_for('static', filename=settings.logo_path) }}"
+                        src="{{ url_for('admin.uploaded_file', filename=settings.logo_path) }}"
                 >
 
                 <div class="text-center" style="flex:1;">
@@ -343,7 +343,7 @@
                 <img
                         alt="School Logo"
                         class="w-16 h-16 object-contain flex-shrink-0"
-                        src="{{ url_for('static', filename=settings.logo_path) }}"
+                        src="{{ url_for('admin.uploaded_file', filename=settings.logo_path) }}"
                 >
 
             </div>

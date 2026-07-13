@@ -22,3 +22,6 @@ flask-wtf
 
 flask-cors
 wtforms
+reportlab
+weasyprint
+flask-weasyprint

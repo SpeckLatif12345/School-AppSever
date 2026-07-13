@@ -1,0 +1,53 @@
+@page {
+  size: A4;
+  margin: 0;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 210mm;
+  height: 297mm;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: white;
+}
+
+.report-sheet {
+  width: 200mm;
+  height: 287mm;
+  box-sizing: border-box;
+  border: 1px solid #000;
+  background: white;
+  overflow: hidden;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+.page {
+  width: 210mm;
+  height: 297mm;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  page-break-after: always;
+  break-after: page;
+}
+
+.report-sheet {
+  width: 200mm;
+  height: 287mm;
+  box-sizing: border-box;
+}

@@ -1,5 +1,13 @@
-from flask import Blueprint, request, jsonify, url_for, render_template, redirect, flash
+import sys
+import tempfile
+from pathlib import Path
+
+from flask import Blueprint, request, jsonify, url_for, render_template, redirect, flash, send_file, Response, \
+    current_app, send_from_directory
 import json
+
+from flask_weasyprint import HTML
+
 
 from App import app
 from App.models import db
@@ -9,16 +17,29 @@ from App.models.grades import Grades
 from sqlalchemy.orm import joinedload
 from App.forms.settings import SchoolConfigForm, StudentBehaviourForm
 from App.models.school_configuration import SchoolSettings, StudentBehaviour
+from App.models.report_cache import ReportCache
+
 import os
 from App.config import Config
 from werkzeug.utils import secure_filename
 
-admin_bp = Blueprint("admin", __name__)
+# upload path
+def data_path(relative_path):
+    if getattr(sys, "frozen", False):
+        base_path = os.path.dirname(sys.executable)
+    else:
+        base_path = os.path.dirname(
+            os.path.dirname(os.path.abspath(__file__))
+        )
+
+    return os.path.join(base_path, relative_path)
+
 
 
 # create default settings if not existing
 def get_settings_from_db():
     settings = SchoolSettings.query.first()
+
 
     # Create row if none exists
     if not settings:
@@ -39,14 +60,38 @@ def get_behaviour_from_db():
 
     return behaviour
 
+def get_report_data_from_db():
+    report_data = ReportCache.query.first()
+    if not report_data:
+        report_data = ReportCache()
+        db.session.add(report_data)
+        db.session.commit()
+
+    return report_data
+
+
+
+
 
 # save settings
 def save_settings(settings):
     db.session.commit()
 
+admin_bp = Blueprint("admin", __name__)
+
+
+# http to serve resources
+@admin_bp.route("/uploads/<path:filename>")
+def uploaded_file(filename):
+    upload_folder = data_path("uploads")
+    return send_from_directory(upload_folder, filename)
+
+
+
 @app.route("/")
 def home():
     return redirect(url_for("admin.home"))
+
 
 @admin_bp.route("/")
 def home():
@@ -410,7 +455,28 @@ def print_selected_json_reports():
             }
 
         new_students.append(new_student)
-    print(new_students)
+
+  # creating report data for PDF
+    report_data = {
+
+        "class_name": class_name,
+        "students": new_students,
+        "totalAttendance": totalAttendance
+
+    }
+
+    # save as JSON
+    json_report = json.dumps(report_data)
+
+     # save in database
+    cache = ReportCache(
+        report_data=json_report
+    )
+
+    db.session.add(cache)
+    db.session.commit()
+
+
 
     return render_template(
         "reports/json/print_selected_json_reports.html",
@@ -418,5 +484,51 @@ def print_selected_json_reports():
         class_name=class_name,
         students=new_students,
         settings=get_settings_from_db(), behaviour=get_behaviour_from_db(),
-        totalAttendance = totalAttendance,
+        totalAttendance=totalAttendance, report_id=cache.id
     )
+
+
+
+@admin_bp.route("/reports/pdf/<int:report_id>",methods=["GET"])
+def print_report_pdf(report_id):
+    cache = ReportCache.query.get_or_404(report_id)
+    data = json.loads(cache.report_data)
+    class_name = data.get("class_name")
+
+    html_string = render_template(
+
+        "reports/json/print_selected_json_reports.html",
+
+        class_name=class_name,
+
+        students=data.get("students",""),
+
+        settings=get_settings_from_db(),
+
+        behaviour=get_behaviour_from_db(),
+
+        totalAttendance=data.get("totalAttendance",""),
+
+
+    )
+
+    pdf = HTML(
+        string=html_string,base_url=request.url_root
+    ).write_pdf()
+
+    # deleting stored cache data
+    db.session.delete(cache)
+    db.session.commit()
+
+    temp = tempfile.NamedTemporaryFile(
+        suffix=".pdf",
+        delete=False
+    )
+
+    temp.write(pdf)
+    temp.close()
+
+    os.startfile(temp.name)  # Windows
+
+    return Response(status=204)
+
