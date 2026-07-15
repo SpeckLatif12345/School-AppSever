@@ -44,6 +44,7 @@ exe = EXE(
     strip=False,
     upx=True,
     console=True,
+    icon='school.ico',
     disable_windowed_traceback=False,
 )
 

@@ -1,16 +1,14 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/html">
 <head>
     <meta charset="UTF-8"/>
     <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-
     <title>School Report Card</title>
-
     <style>
         @page {
           size: A4;
-          margin: 5mm;
+          margin: 0;
         }
 
         * {
@@ -96,24 +94,33 @@ h3 {
 
 
         .report-sheet {
+         position:relative;
           width:200mm;
           height:287mm;
+
           border: 7px solid black;
-         padding:4mm;
          box-sizing:border-box;
+         padding:2mm;
+
+
           background: white;
           overflow: hidden;
-
-
-
         }
 
+        .report-content {
+    padding:2mm;
+    height:100%;
+    box-sizing:border-box;
+}
+
         .page{
-        width:200mm;
-        height:287mm;
-    margin:0 auto ;
-    padding:0;
-     overflow:hidden;
+        width:210mm;
+        height:297mm;
+
+         display: flex;
+    justify-content: center;
+    align-items: center;
+
     page-break-after:always;
     break-after:page;
 }
@@ -393,7 +400,7 @@ text-align:right
 .behaviour-table {
  text-transform: capitalize;
 margin-top: 20px;
-    margin-bottom: 5px;
+    margin-bottom: 20px;
 }
 
 .behaviour-table .label {
@@ -446,320 +453,262 @@ margin-top: 20px;
 
 
 .signature {
-    margin-top: 8px;
-    margin-bottom: 4px;
+    margin-bottom: 10px;
+}
+
+
+.bottom-section {
+    position:absolute;
+
+    bottom:4mm;
+    left:4mm;
+    right:4mm;
 }
 
 
 
 
+@media print {
 
-@media print{
+    body {
+        margin:0;
+        padding:0;
+        background:white;
+    }
 
-    body{
+    .container {
+        width:210mm;
         margin:0;
         padding:0;
     }
 
-    .container{
-        padding:0;
-        margin:0;
-        max-width:none;
-    }
+    .page {
+        width:210mm;
+        height:297mm;
 
-    .page{
-        margin:0;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+
         page-break-after:always;
         break-after:page;
     }
 
-    .page:last-child{
+    .page:last-child {
         page-break-after:auto;
         break-after:auto;
     }
 
-    .print-hidden{
-        display:none;
+    .print-hidden {
+        display:none !important;
     }
-
-}
-
-
-        @media print {
-          .print-hidden {
-            display: none !important;
-          }
-
-          body {
-            background: white;
-
-          }
-
-          .container {
-            padding: 0;
-          }
-
-          .report-sheet {
-            margin: 0;
-            padding: 10px;
-
-          }
-        }
-
 
     </style>
 </head>
-
 <body>
-
 <div class="container">
-
-
     <div class="print-hidden"
-         style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+         style="display:flex;
+                        justify-content:space-between;
+                        align-items:center;
+                        margin-bottom:10px">
         <button onclick="window.location.href='/'"
-                style=" padding:8px 16px; background:#2563eb; color:white; border:none; border-radius:6px;">
-
-            Home
+                style="padding:8px 16px;
+                               background:#2563eb;
+                               color:white;
+                               border:none;
+                               border-radius:6px">Home
         </button>
         <button onclick="window.location.href='/admin/reports'"
-                style="padding:8px 16px; background:#2563eb; color:white; border:none; border-radius:6px;">
-            Reports Center
+                style="padding:8px 16px;
+                               background:#2563eb;
+                               color:white;
+                               border:none;
+                               border-radius:6px">Reports Center
         </button>
         <button onclick="window.location.href='/admin/reports/pdf/{{ report_id }}'"
-                style="padding:8px 16px; background:#2563eb; color:white; border:none; border-radius:6px;">
-            Generate Reports
+                style="padding:8px 16px;
+                               background:#2563eb;
+                               color:white;
+                               border:none;
+                               border-radius:6px"
+                title="Generate and download the student reports as a PDF.">Generate Reports
         </button>
     </div>
-
     {% for student in students %}
     {% set subjects = student.subjects %}
-
-
     <div class="page">
-
         <div class="report-sheet">
-
-
-            <div class="school-name text-center ">
-                <h1>{{settings.school_name}}</h1>
-            </div>
-
-            <table class="school-header ">
-                <tr>
-
-                    <td class="logo-cell">
-                        <img src="{{ url_for('admin.uploaded_file', filename=settings.logo_path) }}">
-                    </td>
-
-
-                    <td class="school-info ">
-
-                        <p class="  pt-2"> {{ settings.motto }}</p>
-                        <p class="  pt-2"> {{ settings.address }}</p>
-                        <p class="  pt-2">Email: {{settings.email }} </p>
-                        <p class=" pt-2">{{settings.location}}</p>
-
-                    </td>
-
-
-                    <td class="logo-cell">
-                        {% if settings.logo_path %}
-                        <img src="{{ url_for('admin.uploaded_file', filename=settings.logo_path) }}">
-                    </td>
-                    {% endif %}
-
-
-                </tr>
-            </table>
-
-            <div class="report-title text-center ">
-                <h2 class=" font-bold ">PUPIL’S TERMINAL REPORT</h2>
-            </div>
-
-            <div class="info-table">
-                <div class="left">
-                    NAME : <span class="value ">{{student.name}}</span>
+            <div class="report-content">
+                <div class="school-name text-center ">
+                    <h1>{{ settings.school_name }}</h1>
                 </div>
-
-                <div class="center">
-                    TERM : <span CLASS="value">{{settings.term}}</span>
-                </div>
-
-                <div class="right">
-                    CLASS :<span
-                        class="value"> {{ class_name.replace('CLASS', '').replace('class', '').strip() }}</span>
-                </div>
-
-            </div>
-
-            <table class="roll-table">
-
-                <tr>
-
-                    <td class="roll-left">
-                        NUMBER ON ROLL : <span class="roll-cap"> {{students|length}}</span>
-                    </td>
-
-
-                    <td class="roll-center">
-                        VACATION DATE : <span
-                            class="roll-cap">{{ settings.vacation_date.strftime("%d %B, %Y") }}</span>
-                    </td>
-
-
-                    <td class="roll-right">
-                        NEXT TERM DATE : <span
-                            class="roll-cap">{{ settings.next_term_date.strftime("%d %B, %Y") }}</span>
-                    </td>
-
-                </tr>
-
-            </table>
-
-
-            <div class="subject-table  ">
-
-                <table class="student-table">
-                    <thead>
+                <table class="school-header ">
                     <tr>
-                        <th>SUBJECTS</th>
-                        <th>CLASS SCORE<br>50%</th>
-                        <th>EXAMS SCORE<br>50%</th>
-                        <th>TOTAL</th>
-                        <th>GRADE</th>
-                        <th>REMARKS</th>
+                        <td class="logo-cell">
+                            <img src="{{ url_for('admin.uploaded_file', filename=settings.logo_path) }}">
+                        </td>
+                        <td class="school-info ">
+                            <p class="  pt-2">{{ settings.motto }}</p>
+                            <p class="  pt-2">{{ settings.address }}</p>
+                            <p class="  pt-2">Email: {{ settings.email }}</p>
+                            <p class=" pt-2">{{ settings.location }}</p>
+                        </td>
+                        <td class="logo-cell">
+                            {% if settings.logo_path %}
+                            <img src="{{ url_for('admin.uploaded_file', filename=settings.logo_path) }}">
+                        </td>
+                        {% endif %}
                     </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                    {% for subject_name, subject in subjects.items() %}
-
-                    <tr>
-
-                        <td>{{ subject_name}}</td>
-
-                        <td>{{ subject.classPercent }}</td>
-
-                        <td>{{ subject.examPercent }}</td>
-
-                        <td>{{ subject.totalScore }}</td>
-
-                        <td>{{ subject.letter}}</td>
-
-                        <td class="subject-remarks">{{ subject.remarks }}</td>
-
-                    </tr>
-
-                    {% endfor %}
-
-                    </tbody>
                 </table>
-
-            </div>
-
-            <table class="attendance-table">
-
-                <tr>
-
-                    <td class="attendance-table-left">
-                        Attendance : {{ student.attendance or "......" }} <span>
-                          Out of : {{ totalAttendance or "......" }}
-
-                    </span>
-                    </td>
-
-                    <td class="attendance-table-center">
-
-                    </td>
-
-                    <td class="attendance-table-right">
-                        Promoted to : {{ student.promoted_to or "......" }}
-                    </td>
-
-                </tr>
-
-            </table>
-
-            <div class="behaviour-table  font-semibold">
-                <p class="behaviour-info  "><span class="label">Conduct : </span>
-                    {{ (student.behaviour.get("conduct") if student.behaviour
-                    else None) or
-                    behaviour.conduct }} </p>
-                <p class="behaviour-info "><span class="label">Attitude : </span>
-                    {{ (student.behaviour.get("attitude") if student.behaviour
-                    else None) or behaviour.attitude }}
-                </p>
-                <p class="behaviour-info  "><span class="label">Interest : </span>
-                    {{ (student.behaviour.get("interest") if student.behaviour
-                    else None) or behaviour.interest }}</p>
-                <p class="behaviour-info  "><span class="label">Class Teacher's Remarks : </span>
-                    {{ (student.behaviour
-                    .get("class_teacher_remarks") if student.behaviour else None) or
-                    behaviour.class_teacher_remarks }}</p>
-                <p class="behaviour-info  "><span class="label">Head Teacher's Remarks : </span>
-                    {{behaviour.head_teacher_remarks}}</p>
-            </div>
-
-            <div class=" .signature flex justify-end    ">
-                <p>Head Teacher's Signature : ........................</p>
-            </div>
-
-            <div class="interpretation-wrapper mt-2">
-
-                <div class="interpretation-title">
-                    REPORT INTERPRETATIONS
+                <div class="report-title text-center ">
+                    <h2 class=" font-bold ">PUPIL’S TERMINAL REPORT</h2>
                 </div>
-
-                <table class="interpretation-table">
-                    <tbody>
+                <div class="info-table">
+                    <div class="left">
+                        NAME : <span class="value ">{{ student.name }}</span>
+                    </div>
+                    <div class="center">
+                        TERM : <span CLASS="value">{{ settings.term }}</span>
+                    </div>
+                    <div class="right">
+                        CLASS : <span
+                            class="value">{{ class_name.replace('CLASS', '').replace('class', '').strip() }}</span>
+                    </div>
+                </div>
+                <table class="roll-table">
                     <tr>
-                        <td>A</td>
-                        <td>100–80</td>
-                        <td>EXCELLENT</td>
+                        <td class="roll-left">
+                            NUMBER ON ROLL : <span class="roll-cap">{{ students|length }}</span>
+                        </td>
+                        <td class="roll-center">
+                            VACATION DATE : <span
+                                class="roll-cap">{{ settings.vacation_date.strftime("%d %B, %Y") }}</span>
+                        </td>
+                        <td class="roll-right">
+                            NEXT TERM DATE : <span
+                                class="roll-cap">{{ settings.next_term_date.strftime("%d %B, %Y") }}</span>
+                        </td>
                     </tr>
-                    <tr>
-                        <td>B</td>
-                        <td>79–70</td>
-                        <td>VERY GOOD</td>
-                    </tr>
-                    <tr>
-                        <td>C</td>
-                        <td>69–60</td>
-                        <td>GOOD</td>
-                    </tr>
-                    <tr>
-                        <td>D</td>
-                        <td>59–55</td>
-                        <td>CREDIT</td>
-                    </tr>
-                    <tr>
-                        <td>E</td>
-                        <td>54–50</td>
-                        <td>PASS</td>
-                    </tr>
-                    <tr>
-                        <td>F</td>
-                        <td>49–40</td>
-                        <td>WEAK</td>
-                    </tr>
-                    </tbody>
                 </table>
+                <div class="subject-table  ">
+                    <table class="student-table">
+                        <thead>
+                        <tr>
+                            <th>SUBJECTS</th>
+                            <th>
+                                CLASS SCORE
+                                <br>
+                                50%
+                            </th>
+                            <th>
+                                EXAMS SCORE
+                                <br>
+                                50%
+                            </th>
+                            <th>TOTAL</th>
+                            <th>GRADE</th>
+                            <th>REMARKS</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for subject_name, subject in subjects.items() %}
+                        <tr>
+                            <td>{{ subject_name }}</td>
+                            <td>{{ subject.classPercent }}</td>
+                            <td>{{ subject.examPercent }}</td>
+                            <td>{{ subject.totalScore }}</td>
+                            <td>{{ subject.letter }}</td>
+                            <td class="subject-remarks">{{ subject.remarks }}</td>
+                        </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <table class="attendance-table">
+                    <tr>
+                        <td class="attendance-table-left">
+                            Attendance : {{ student.attendance or "......" }} <span>Out of : {{ totalAttendance or "......" }}</span>
+                        </td>
+                        <td class="attendance-table-center"></td>
+                        <td class="attendance-table-right">Promoted to : {{ student.promoted_to or "......" }}</td>
+                    </tr>
+                </table>
+                <div class="behaviour-table  font-semibold">
+                    <p class="behaviour-info  ">
+                        <span class="label">Conduct :</span>
+                        {{ (student.behaviour.get("conduct") if student.behaviour
+                        else None) or
+                        behaviour.conduct }}
+                    </p>
+                    <p class="behaviour-info ">
+                        <span class="label">Attitude :</span>
+                        {{ (student.behaviour.get("attitude") if student.behaviour
+                        else None) or behaviour.attitude }}
+                    </p>
+                    <p class="behaviour-info  ">
+                        <span class="label">Interest :</span>
+                        {{ (student.behaviour.get("interest") if student.behaviour
+                        else None) or behaviour.interest }}
+                    </p>
+                    <p class="behaviour-info  ">
+                        <span class="label">Class Teacher's Remarks :</span>
+                        {{ (student.behaviour
+                        .get("class_teacher_remarks") if student.behaviour else None) or
+                        behaviour.class_teacher_remarks }}
+                    </p>
+                    <p class="behaviour-info  ">
+                        <span class="label">Head Teacher's Remarks :</span>
+                        {{ behaviour.head_teacher_remarks }}
+                    </p>
+                    <div class="bottom-section">
 
+                        <div class=" .signature flex justify-end    ">
+                            <p>Head Teacher's Signature : ........................</p>
+                        </div>
+                        <div class="interpretation-wrapper mt-2">
+                            <div class="interpretation-title">REPORT INTERPRETATIONS</div>
+                            <table class="interpretation-table">
+                                <tbody>
+                                <tr>
+                                    <td>A</td>
+                                    <td>100–80</td>
+                                    <td>EXCELLENT</td>
+                                </tr>
+                                <tr>
+                                    <td>B</td>
+                                    <td>79–70</td>
+                                    <td>VERY GOOD</td>
+                                </tr>
+                                <tr>
+                                    <td>C</td>
+                                    <td>69–60</td>
+                                    <td>GOOD</td>
+                                </tr>
+                                <tr>
+                                    <td>D</td>
+                                    <td>59–55</td>
+                                    <td>CREDIT</td>
+                                </tr>
+                                <tr>
+                                    <td>E</td>
+                                    <td>54–50</td>
+                                    <td>PASS</td>
+                                </tr>
+                                <tr>
+                                    <td>F</td>
+                                    <td>49–40</td>
+                                    <td>WEAK</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
             </div>
-
-
         </div>
-
     </div>
-
-
     {% endfor %}
-
 </div>
-
-
 </body>
 </html>

@@ -1,45 +1,54 @@
-import sys
-import tempfile
-from pathlib import Path
-
-from flask import Blueprint, request, jsonify, url_for, render_template, redirect, flash, send_file, Response, \
-    current_app, send_from_directory
 import json
-
-from flask_weasyprint import HTML
-
-
-from App import app
-from App.models import db
-from App.models.students import Student
-from App.models.class_mode import Class
-from App.models.grades import Grades
-from sqlalchemy.orm import joinedload
-from App.forms.settings import SchoolConfigForm, StudentBehaviourForm
-from App.models.school_configuration import SchoolSettings, StudentBehaviour
-from App.models.report_cache import ReportCache
-
 import os
-from App.config import Config
+import tempfile
+
+from flask import (
+    Blueprint,
+    request,
+    url_for,
+    render_template,
+    redirect,
+    flash,
+    Response,
+    send_from_directory,
+)
+from flask_weasyprint import HTML
+from sqlalchemy.orm import joinedload
 from werkzeug.utils import secure_filename
 
+from App import app
+from App.config import Config
+from App.forms.settings import SchoolConfigForm, StudentBehaviourForm
+from App.models import db
+from App.models.class_mode import Class
+from App.models.grades import Grades
+from App.models.report_cache import ReportCache
+from App.models.school_configuration import SchoolSettings, StudentBehaviour
+from App.models.students import Student
+
 # upload path
+""" 
 def data_path(relative_path):
     if getattr(sys, "frozen", False):
         base_path = os.path.dirname(sys.executable)
     else:
-        base_path = os.path.dirname(
-            os.path.dirname(os.path.abspath(__file__))
-        )
+        base_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-    return os.path.join(base_path, relative_path)
+    return os.path.join(base_path, relative_path) """
 
+# app data path
+APP_DATA = os.path.join(os.getenv("APPDATA"), "SchoolAdmin")
+os.makedirs(APP_DATA, exist_ok=True)
+
+
+# app data path
+def app_data_path(*paths):
+    return os.path.join(APP_DATA, *paths)
 
 
 # create default settings if not existing
 def get_settings_from_db():
     settings = SchoolSettings.query.first()
-
 
     # Create row if none exists
     if not settings:
@@ -60,6 +69,7 @@ def get_behaviour_from_db():
 
     return behaviour
 
+
 def get_report_data_from_db():
     report_data = ReportCache.query.first()
     if not report_data:
@@ -70,12 +80,10 @@ def get_report_data_from_db():
     return report_data
 
 
-
-
-
 # save settings
 def save_settings(settings):
     db.session.commit()
+
 
 admin_bp = Blueprint("admin", __name__)
 
@@ -83,9 +91,8 @@ admin_bp = Blueprint("admin", __name__)
 # http to serve resources
 @admin_bp.route("/uploads/<path:filename>")
 def uploaded_file(filename):
-    upload_folder = data_path("uploads")
+    upload_folder = app_data_path("uploads")
     return send_from_directory(upload_folder, filename)
-
 
 
 @app.route("/")
@@ -102,13 +109,7 @@ def home():
 def classes():
     classes = Class.query.all()
 
-    class_data = [
-        {
-            "name": c.name,
-            "student_count": len(c.students)
-        }
-        for c in classes
-    ]
+    class_data = [{"name": c.name, "student_count": len(c.students)} for c in classes]
 
     return render_template("classes.html", class_data=class_data)
 
@@ -125,20 +126,13 @@ def class_students(class_id):
     class_ = Class.query.get_or_404(class_id)
     students = class_.students
 
-    return render_template(
-        "class_students.html",
-        class_=class_,
-        students=students
-    )
+    return render_template("class_students.html", class_=class_, students=students)
 
 
 @admin_bp.route("grades")
 def grades_home():
     classes = Class.query.all()
-    subjects = [
-        s.subject
-        for s in db.session.query(Grades.subject).distinct()
-    ]
+    subjects = [s.subject for s in db.session.query(Grades.subject).distinct()]
     return render_template("grades.html", classes=classes, subjects=subjects)
 
 
@@ -146,9 +140,11 @@ def grades_home():
 def grades_view():
     class_id = int(request.args.get("class_id"))
     subject = request.args.get("subject")
-    students = Student.query.options(
-        joinedload(Student.grades)
-    ).filter_by(class_id=class_id).all()
+    students = (
+        Student.query.options(joinedload(Student.grades))
+        .filter_by(class_id=class_id)
+        .all()
+    )
 
     class_name = Class.query.get(class_id)
 
@@ -157,10 +153,7 @@ def grades_view():
     for s in students:
 
         # Find the first  matching  subject grade using next function
-        grade = next(
-            (g for g in s.grades if g.subject == subject),
-            None
-        )
+        grade = next((g for g in s.grades if g.subject == subject), None)
 
         class_percent = grade.class_percent if grade else 0
         exam_percent = grade.exam_percent if grade else 0
@@ -188,19 +181,26 @@ def grades_view():
             letter = "F"
             color = "red"
 
-        grade_rows.append({
-            "student_id": s.id,
-            "name": f"{s.first_name} {s.last_name}",
-            "class_percent": class_percent,
-            "exam_percent": exam_percent,
-            "total": total,
-            "letter": letter,
-            "color": color
-        })
+        grade_rows.append(
+            {
+                "student_id": s.id,
+                "name": f"{s.first_name} {s.last_name}",
+                "class_percent": class_percent,
+                "exam_percent": exam_percent,
+                "total": total,
+                "letter": letter,
+                "color": color,
+            }
+        )
 
     print(grade_rows)
 
-    return render_template("grades_view.html", grade_rows=grade_rows, class_name=class_name, subject=subject)
+    return render_template(
+        "grades_view.html",
+        grade_rows=grade_rows,
+        class_name=class_name,
+        subject=subject,
+    )
 
 
 @admin_bp.route("/settings")
@@ -241,7 +241,7 @@ def school_settings():
             path = os.path.join(Config.STATIC_FOLDER, filename)
             file.save(path)
             # store logo path
-            settings.logo_path = f'uploads/{filename}'
+            settings.logo_path = f"uploads/{filename}"
 
         save_settings(settings)  # saving settings
 
@@ -283,66 +283,61 @@ def reports_home():
 
 @admin_bp.route("/reports/preview_report", methods=["GET", "POST"])
 def preview_report():
-    return render_template("report_template.html", settings=get_settings_from_db())
+    return render_template(
+        "report_template.html",
+        settings=get_settings_from_db(),
+        behaviour=get_behaviour_from_db(),
+    )
 
 
 @admin_bp.route("/reports/print_report", methods=["GET", "POST"])
 def print_reports():
-    if request.method == 'GET':
+    if request.method == "GET":
         return redirect(url_for("admin.select_class"))
 
-    if request.method == 'POST':
+    if request.method == "POST":
         student_ids = request.form.getlist("student_ids")
 
         # get list of students using id
-        students = Student.query.filter(
-            Student.id.in_(student_ids)
-        ).all()
+        students = Student.query.filter(Student.id.in_(student_ids)).all()
 
         reports = []
 
         for student in students:
-            grades = Grades.query.filter_by(
-                student_id=student.id
-            ).all()
+            grades = Grades.query.filter_by(student_id=student.id).all()
 
-            reports.append({
-                "student": student,
-                "grades": grades,
-            })
+            reports.append(
+                {
+                    "student": student,
+                    "grades": grades,
+                }
+            )
 
         return render_template(
             "reports/print.html",
-            reports=reports, settings=get_settings_from_db(), behaviour=get_behaviour_from_db()
+            reports=reports,
+            settings=get_settings_from_db(),
+            behaviour=get_behaviour_from_db(),
         )
 
 
 @admin_bp.route("/reports/select-class")
 def select_class():
-    classes = Class.query.order_by(
-        Class.name
-    ).all()
+    classes = Class.query.order_by(Class.name).all()
 
-    return render_template(
-        "reports/select_class.html",
-        classes=classes
-    )
+    return render_template("reports/select_class.html", classes=classes)
 
 
 @admin_bp.route("/reports/select-students/<int:class_id>")
 def select_students(class_id):
     classroom = Class.query.get_or_404(class_id)
 
-    students = Student.query.filter_by(
-        class_id=class_id
-    ).order_by(
-        Student.last_name
-    ).all()
+    students = (
+        Student.query.filter_by(class_id=class_id).order_by(Student.last_name).all()
+    )
 
     return render_template(
-        "reports/select_students.html",
-        classroom=classroom,
-        students=students
+        "reports/select_students.html", classroom=classroom, students=students
     )
 
 
@@ -364,11 +359,9 @@ def upload_json_reports():
 
     return render_template(
         "reports/json/select_students.html",
-
         class_name=data["class"],
         students=students,
-        json_data=data
-
+        json_data=data,
     )
 
 
@@ -377,9 +370,7 @@ def print_selected_json_reports():
     try:
 
         student_ids = request.form.getlist("student_ids")
-        print(student_ids)
         data = json.loads(request.form["json_data"])
-
 
     except Exception as e:
         flash(f"An error occured , please contact Admin : {e}", "error")
@@ -390,10 +381,7 @@ def print_selected_json_reports():
     students = data.get("students", [])
     totalAttendance = data.get("totalAttendance", 0)
 
-    selected_students = [
-        s for s in students
-        if str(s["id"]) in student_ids
-    ]
+    selected_students = [s for s in students if str(s["id"]) in student_ids]
 
     if not selected_students:
         flash("No students found .", "error")
@@ -409,8 +397,7 @@ def print_selected_json_reports():
             "promoted_to": student.get("promoted_to", ""),
             "attendance": student.get("attendance", ""),
             "behaviour": student.get("behaviour", {}),
-            "class_teacher_remarks": student.get("class_teacher_remarks", "")
-
+            "class_teacher_remarks": student.get("class_teacher_remarks", ""),
         }
         # .items() convert dictionary into  key and value , key:subject_name , value: {}
         for subject_name, subject in student["subjects"].items():
@@ -427,11 +414,9 @@ def print_selected_json_reports():
                 letter = "B"
                 remarks = "Very Good"
 
-
             elif total >= 60 < 69:
                 letter = "C"
                 remarks = "Good"
-
 
             elif total >= 55 < 59:
                 letter = "D"
@@ -440,7 +425,6 @@ def print_selected_json_reports():
             elif total >= 50 < 54:
                 letter = "E"
                 remarks = "Pass"
-
 
             else:
                 letter = "F"
@@ -451,79 +435,60 @@ def print_selected_json_reports():
                 "examPercent": examPercent,
                 "totalScore": total,
                 "letter": letter,
-                "remarks": remarks
+                "remarks": remarks,
             }
 
         new_students.append(new_student)
 
-  # creating report data for PDF
+    # creating report data for PDF
     report_data = {
-
         "class_name": class_name,
         "students": new_students,
-        "totalAttendance": totalAttendance
-
+        "totalAttendance": totalAttendance,
     }
 
     # save as JSON
     json_report = json.dumps(report_data)
 
-     # save in database
-    cache = ReportCache(
-        report_data=json_report
-    )
+    # save in database
+    cache = ReportCache(report_data=json_report)
 
     db.session.add(cache)
     db.session.commit()
 
-
-
     return render_template(
         "reports/json/print_selected_json_reports.html",
-
         class_name=class_name,
         students=new_students,
-        settings=get_settings_from_db(), behaviour=get_behaviour_from_db(),
-        totalAttendance=totalAttendance, report_id=cache.id
+        settings=get_settings_from_db(),
+        behaviour=get_behaviour_from_db(),
+        totalAttendance=totalAttendance,
+        report_id=cache.id,
     )
 
 
-
-@admin_bp.route("/reports/pdf/<int:report_id>",methods=["GET"])
+@admin_bp.route("/reports/pdf/<int:report_id>", methods=["GET"])
 def print_report_pdf(report_id):
     cache = ReportCache.query.get_or_404(report_id)
     data = json.loads(cache.report_data)
     class_name = data.get("class_name")
 
     html_string = render_template(
-
         "reports/json/print_selected_json_reports.html",
-
         class_name=class_name,
-
-        students=data.get("students",""),
-
+        students=data.get("students", ""),
         settings=get_settings_from_db(),
-
         behaviour=get_behaviour_from_db(),
-
-        totalAttendance=data.get("totalAttendance",""),
-
-
+        totalAttendance=data.get("totalAttendance", ""),
     )
 
-    pdf = HTML(
-        string=html_string,base_url=request.url_root
-    ).write_pdf()
+    pdf = HTML(string=html_string, base_url=request.url_root).write_pdf()
 
     # deleting stored cache data
     db.session.delete(cache)
     db.session.commit()
 
-    temp = tempfile.NamedTemporaryFile(
-        suffix=".pdf",
-        delete=False
-    )
+    temp = tempfile.NamedTemporaryFile(suffix=".pdf", delete=False)
 
     temp.write(pdf)
     temp.close()
@@ -531,4 +496,3 @@ def print_report_pdf(report_id):
     os.startfile(temp.name)  # Windows
 
     return Response(status=204)
-
